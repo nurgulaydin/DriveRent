@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model Flight {
+  id        Int      @id @default(autoincrement())
+  from      String
+  to        String
+  price     Float
+  departure DateTime
+  arrival   DateTime
+}
