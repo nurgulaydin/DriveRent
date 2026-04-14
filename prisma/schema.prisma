@@ -7,11 +7,10 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Flight {
+model User {
   id        Int      @id @default(autoincrement())
-  from      String
-  to        String
-  price     Float
-  departure DateTime
-  arrival   DateTime
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
 }
