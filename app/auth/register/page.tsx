@@ -2,13 +2,27 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 
-const RegisterPage = () => {
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [confirmPassword, setConfirmPassword] = useState("");
+const emptyUser = {
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: ""
+}
 
+const RegisterPage = () => {
+    const [form, setForm] = useState(emptyUser);
     const [loading, setLoading] = useState(false);
+
+    const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        const { name, value } = e.target;
+
+        setForm((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
 
     const router = useRouter();
 
@@ -19,7 +33,7 @@ const RegisterPage = () => {
 
         const res = await fetch("/api/register", {
             method: "POST",
-            body: JSON.stringify({ name, email, password, confirmPassword }),
+            body: JSON.stringify(form),
             headers: {
                 "Content-Type": "application/json",
             },
@@ -48,31 +62,39 @@ const RegisterPage = () => {
             >
                 <h1 className="text-2xl font-bold">Kayıt Ol</h1>
                 <input
+                    name="name"
                     type="text"
                     placeholder="Ad Soyad"
                     className="border p-2  text-gray-600 "
-                    onChange={(e) => setName(e.target.value)}
+                    value={form.name}
+                    onChange={handleChange}
                 />
 
                 <input
+                    name="email"
                     type="email"
                     placeholder="Email"
                     className="border p-2  text-gray-600"
-                    onChange={(e) => setEmail(e.target.value)}
+                    value={form.email}
+                    onChange={handleChange}
                 />
 
                 <input
+                    name="password"
                     type="password"
                     placeholder="Şifre"
                     className="border p-2  text-gray-600"
-                    onChange={(e) => setPassword(e.target.value)}
+                    value={form.password}
+                    onChange={handleChange}
                 />
 
                 <input
+                    name="confirmPassword"
                     type="password"
                     placeholder="Şifre Tekrar"
                     className="border p-2  text-gray-600"
-                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    value={form.confirmPassword}
+                    onChange={handleChange}
                 />
 
                 <button className="border p-2 hover:text-gray-600">
