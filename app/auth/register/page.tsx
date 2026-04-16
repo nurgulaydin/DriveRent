@@ -11,7 +11,8 @@ const emptyUser = {
 
 const RegisterPage = () => {
     const [form, setForm] = useState(emptyUser);
-    const [loading, setLoading] = useState(false);
+
+    const router = useRouter();
 
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement>
@@ -24,12 +25,8 @@ const RegisterPage = () => {
         }));
     };
 
-    const router = useRouter();
-
     const handleRegister = async (e: React.FormEvent) => {
         e.preventDefault();
-
-        setLoading(true);
 
         const res = await fetch("/api/register", {
             method: "POST",
@@ -40,7 +37,6 @@ const RegisterPage = () => {
         });
 
         const data = await res.json();
-        setLoading(false);
         console.log(data);
 
         if (res.ok) {
@@ -51,11 +47,6 @@ const RegisterPage = () => {
     };
     return (
         <div className="flex justify-center items-center h-screen">
-            {loading && (
-                <div className="fixed inset-0 flex items-center justify-center bg-black/30 z-50">
-                    <div className="animate-spin rounded-full h-12 w-12 border-4 border-white border-t-transparent" />
-                </div>
-            )}
             <form
                 onSubmit={handleRegister}
                 className="flex flex-col gap-4 w-80"

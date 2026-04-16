@@ -4,8 +4,7 @@ import prisma from "@/lib/prisma";
 
 export async function POST(req: Request) {
     try {
-        const body = await req.json();
-        const { name, email, password, confirmPassword } = body;
+        const { name, email, password, confirmPassword } = await req.json();
 
         if (!name || !email || !password || !confirmPassword) {
             return NextResponse.json(
