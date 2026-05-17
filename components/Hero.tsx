@@ -18,7 +18,7 @@ const Hero = () => {
                 </p>
                 <div className="flex gap-4 justify-center">
                     <Link
-                        href="/"
+                        href="/flights"
                         className="hover:text-gray-600 border px-6 py-3 rounded"
                     >
                         Hemen Başla
