@@ -1,8 +1,8 @@
-import React from 'react'
 
 const flights = () => {
+
   return (
-    <div className='flex items-center justify-center h-screen'>
+    <div className="flex-1 flex flex-col items-center justify-center">
       <h1>flights</h1>
     </div>
   )

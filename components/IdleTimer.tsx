@@ -3,16 +3,30 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
+// User tipi
+type User = {
+  id: string;
+  name: string;
+  email: string;
+};
+
+// Props tipi
+type IdleTimerProps = {
+  user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;   // state güncelleme propu olduğu için, React’in verdiği tanımlama bu şekilde (React state güncelleme fonksiyonu).
+};
+
 const INACTIVE_TIME = 15 * 60 * 1000;  // 15 dk
 
-const IdleTimer = () => {
+const IdleTimer = ({ user, setUser }: IdleTimerProps) => {
   const router = useRouter();
 
   const lastActivityRef = useRef(Date.now());                // useRef, sayfa yenilense bile değeri saklar. 
   const intervalRef = useRef<NodeJS.Timeout | null>(null);   // setInterval referansı, sonradan temizlemek için gerekiyor.
 
   useEffect(() => {                                          // kullanıcı panele girince başlar.
-    let isActive = true;
+
+    if (!user) return;
 
     const events = ["mousemove", "keydown", "click", "scroll", "touchstart"];
     const updateActivity = () => { lastActivityRef.current = Date.now(); };     // useRef obje döndürür. Değeri current içinde tutar.
@@ -20,40 +34,32 @@ const IdleTimer = () => {
     const logout = async () => {
       await fetch("/api/logout", {
         method: "POST",
-        credentials: "include",         //Cookie'leri de isteğe dahil eder. cookie'si request ile gider.
+        credentials: "include",         // Cookie'leri de isteğe dahil eder. cookie'si request ile gider.
       });
+
+      setUser(null);                    // User state temizle
       router.replace("/auth/login");    // replace, geri tuşuyla geri dönmeyi engeller.
     };
 
-    const init = async () => {
-      const res = await fetch("/api/session", {
-        credentials: "include",
-      });
+    // olay dinleyici
+    events.forEach((e) => window.addEventListener(e, updateActivity));   // addEventListener (olay dinleyici), Kullanıcı events'lerden herhangi birini yaparsa updateActivit'yi tetikler.
 
-      if (!res.ok || !isActive) return;
-
-      events.forEach((e) => window.addEventListener(e, updateActivity));   // addEventListener (olay dinleyici), Kullanıcı events'lerden herhangi birini yaparsa updateActivit'yi tetikler.
-
-      intervalRef.current = setInterval(() => {   // Belirli aralıklarla sürekli çalışan timer. Zamanlayıcı
-        if (Date.now() - lastActivityRef.current > INACTIVE_TIME) {
-          logout();
-        }
-      }, 10000);                                  // Her 10 saniyede bir kontrol yap.
-    };
-
-    init(); 
+    intervalRef.current = setInterval(() => {                // Belirli aralıklarla çalışan timer. Zamanlayıcı.
+      if (!user) return;
+      if (Date.now() - lastActivityRef.current > INACTIVE_TIME) {
+        logout();
+      }
+    }, 10000);                                              // Her 10 saniyede bir kontrol yap.
 
     return () => {                                                           // Temizlik cleanup fonksiyonu.  Panel dışına çıkınca çalışır. Örn: /login.
-      isActive = false;
 
       events.forEach((e) => window.removeEventListener(e, updateActivity));  // removeEventListener, events'leri kaldır. Yani artık bu olayları dinleme.
-
-      if (intervalRef.current) { clearInterval(intervalRef.current);  }      // timer'ı temizle.
+      if (intervalRef.current) { clearInterval(intervalRef.current); }      // timer'ı temizle.
     };
 
-  }, []); 
+  }, []);  // [] ile bu component çağrıldığında useEffect 1 kez çalışır.
 
-  return null;      
+  return null;
 }
 
 export default IdleTimer

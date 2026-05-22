@@ -1,13 +1,43 @@
 import { cookies } from "next/headers";
+import jwt from "jsonwebtoken";
 
 export async function GET() {
     const cookieStore = await cookies();
-
-    const token = cookieStore.get("token");
+    const token = cookieStore.get("token")?.value;
 
     if (!token) {
         return Response.json({ loggedIn: false }, { status: 401 });
     }
 
-    return Response.json({ loggedIn: true });
+    try {
+
+        // token doğrulama
+        const decoded = jwt.verify(
+            token,
+            process.env.JWT_SECRET!
+        ) as {    // jwt.verify sonucu bu yapıda olacak.
+            userId: string;
+            email: string;
+            name: string;
+        };
+
+        // User bilgisi döndür
+        return Response.json(
+            {
+                loggedIn: true,
+                user: {
+                    id: decoded.userId,
+                    email: decoded.email,
+                    name: decoded.name,
+                },
+            });
+
+
+    } catch {
+        // Token bozuksa
+        return Response.json(
+            { loggedIn: false },
+            { status: 401 }
+        );
+    }
 }
