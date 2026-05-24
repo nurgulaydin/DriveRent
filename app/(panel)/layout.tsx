@@ -1,41 +1,18 @@
 "use client";
-import React, { useEffect, useState, } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import IdleTimer from "@/components/IdleTimer";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import {useSession} from "@/hooks/useSession";
 
-// User tipi
-type User = {
-    id: string;
-    email: string;
-    name: string;
-};
 
 export default function PanelLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
-    const [user, setUser] = useState<User | null>(null);
-
-    // İlk açılışta session kontrolü
-    useEffect(() => {
-        const init = async () => {
-            const res = await fetch(
-                "/api/session",
-                {
-                    credentials: "include",
-                }
-            );
-            if (!res.ok) return;
-
-            const data = await res.json();
-            setUser(data.user);                // User state'e kaydet
-        };
-
-        init();
-
-    }, []);
+    
+    const { user, setUser } = useSession();
 
     return (
         <>

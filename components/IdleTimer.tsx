@@ -1,6 +1,5 @@
 "use client";
-
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
 // User tipi
@@ -21,8 +20,8 @@ const INACTIVE_TIME = 15 * 60 * 1000;  // 15 dk
 const IdleTimer = ({ user, setUser }: IdleTimerProps) => {
   const router = useRouter();
 
-  const lastActivityRef = useRef(Date.now());                // useRef, sayfa yenilense bile değeri saklar. 
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);   // setInterval referansı, sonradan temizlemek için gerekiyor.
+  const lastActivityRef = useRef(Date.now());                // useRef, sayfa yenilense bile (render) değeri saklar. 
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);   // ReturnType<typeof setInterval>, setInterval fonksiyonunun döndürdüğü tip neyse onu kullan. setInterval referansı, sonradan temizlemek için gerekiyor.
 
   useEffect(() => {                                          // kullanıcı panele girince başlar.
 
@@ -45,7 +44,6 @@ const IdleTimer = ({ user, setUser }: IdleTimerProps) => {
     events.forEach((e) => window.addEventListener(e, updateActivity));   // addEventListener (olay dinleyici), Kullanıcı events'lerden herhangi birini yaparsa updateActivit'yi tetikler.
 
     intervalRef.current = setInterval(() => {                // Belirli aralıklarla çalışan timer. Zamanlayıcı.
-      if (!user) return;
       if (Date.now() - lastActivityRef.current > INACTIVE_TIME) {
         logout();
       }
@@ -57,7 +55,7 @@ const IdleTimer = ({ user, setUser }: IdleTimerProps) => {
       if (intervalRef.current) { clearInterval(intervalRef.current); }      // timer'ı temizle.
     };
 
-  }, []);  // [] ile bu component çağrıldığında useEffect 1 kez çalışır.
+  }, [user]);  // [] ile bu component çağrıldığında useEffect 1 kez çalışır. User değişimine göre tekrar tetiklenir.
 
   return null;
 }
