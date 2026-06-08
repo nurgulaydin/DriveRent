@@ -19,15 +19,9 @@ const Hero = () => {
                 <div className="flex gap-4 justify-center">
                     <Link
                         href="/flights"
-                        className="hover:text-gray-600 border px-6 py-3 rounded"
+                        className="hover:text-gray-600 border px-6 py-3 rounded w-72"
                     >
                         Hemen Başla
-                    </Link>
-                    <Link
-                        href="/auth/login"
-                        className="hover:text-gray-600 border px-6 py-3 rounded"
-                    >
-                        Giriş Yap
                     </Link>
                 </div>
             </div>

@@ -1,12 +1,13 @@
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
+import { NextResponse } from "next/server";
 
 export async function GET() {
     const cookieStore = await cookies();
     const token = cookieStore.get("token")?.value;
 
     if (!token) {
-        return Response.json({ loggedIn: false }, { status: 401 });
+        return NextResponse.json({ loggedIn: false }, { status: 401 });
     }
 
     try {
@@ -22,7 +23,7 @@ export async function GET() {
         };
 
         // User bilgisi döndür
-        return Response.json(
+        return NextResponse.json(
             {
                 loggedIn: true,
                 user: {
@@ -35,7 +36,7 @@ export async function GET() {
 
     } catch {
         // Token bozuksa
-        return Response.json(
+        return NextResponse.json(
             { loggedIn: false },
             { status: 401 }
         );

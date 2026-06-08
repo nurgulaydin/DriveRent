@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { LuPlaneTakeoff } from "react-icons/lu";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 // Kullanıcı tipi
 type User = {    //Bir kullanıcı objesi mutlaka şu alanlara sahip olacak.
@@ -13,24 +14,51 @@ type User = {    //Bir kullanıcı objesi mutlaka şu alanlara sahip olacak.
 // Navbar props tipi, component’e gelen prop tipidir.
 type NavbarProps = {
     user?: User | null;         // ?, user gelmeyebilir.
+    setUser?: React.Dispatch<React.SetStateAction<User | null>>;
 };
 
-const Navbar = ({ user = null }: NavbarProps) => {  // user gelmezse, default değer null olur.
+const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, default değer null olur.
 
     // Menü açık mı kapalı mı
     const [isOpen, setIsOpen] = useState(false);
+    const router = useRouter();
 
     // Çıkış işlemi
-    const handleLogout = () => {
-        console.log("Çıkış yapıldı");
-        // Buraya logout api gelecek
-        // localStorage temizleme vs.
+    const handleLogout = async () => {
+        const res = await fetch("/api/logout", {
+            method: "POST",
+            credentials: "include",
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+            setUser?.(null);
+            router.replace("/");
+        } else {
+            alert(data.message);
+        }
     };
 
     // Hesap silme işlemi
-    const handleDeleteAccount = () => {
-        console.log("Hesap silindi");
-        // Buraya delete account api gelecek
+    const handleDeleteAccount = async () => {
+        const confirmed = window.confirm(
+            "Hesabınızı kalıcı olarak silmek istediğinizden emin misiniz?"
+        );
+        if (!confirmed) return;
+
+        const res = await fetch("/api/account/delete", {
+            method: "DELETE",
+            credentials: "include",
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+            setUser?.(null);
+            alert("Hesabınız başarıyla silindi.");
+            router.replace("/");
+        } else {
+            alert(data.message);
+        }
     };
 
     return (
@@ -62,31 +90,34 @@ const Navbar = ({ user = null }: NavbarProps) => {  // user gelmezse, default de
                     </>
                 ) : (
                     <>
-                        <button
-                            onClick={() => setIsOpen(!isOpen)}
-                            className="px-3 py-1 rounded border hover:text-gray-600 transition"
-                        >
-                            Hoşgeldin, {user.name}
-                        </button>
-                        {isOpen && (
-                            <div className="absolute top-13 right-4 w-44 bg-black border rounded shadow-lg p-2 flex flex-col z-50">
+                        <div className="relative inline-block">
+                            <button
+                                onClick={() => setIsOpen(!isOpen)}
+                                className="px-3 py-1 rounded border hover:text-gray-600 transition"
+                            >
+                                Hoşgeldin, {user.name}
+                            </button>
+                            {isOpen && (
+                                <>
+                                    <div className="absolute top-full mt-1 min-w-full bg-black border rounded shadow-lg p-2 flex flex-col z-50">
 
-                                <button
-                                    onClick={handleLogout}
-                                    className="text-left px-3 py-2 rounded hover:text-gray-600"
-                                >
-                                    Çıkış Yap
-                                </button>
+                                        <button
+                                            onClick={handleLogout}
+                                            className="text-left px-3 py-2 rounded hover:text-gray-600"
+                                        >
+                                            Çıkış Yap
+                                        </button>
 
-                                <button
-                                    onClick={handleDeleteAccount}
-                                    className="text-left px-3 py-2 rounded hover:text-gray-600 text-red-800"
-                                >
-                                    Hesabı Sil
-                                </button>
-
-                            </div>
-                        )}
+                                        <button
+                                            onClick={handleDeleteAccount}
+                                            className="text-left px-3 py-2 rounded hover:text-gray-600 text-red-800"
+                                        >
+                                            Hesabı Sil
+                                        </button>
+                                    </div>
+                                </>
+                            )}
+                        </div>
                     </>
                 )}
             </div>

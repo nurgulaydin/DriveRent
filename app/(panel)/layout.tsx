@@ -18,7 +18,7 @@ export default function PanelLayout({
         <>
             <IdleTimer user={user} setUser={setUser} />
             <div className="min-h-screen flex flex-col">
-                <Navbar user={user} />
+                <Navbar user={user} setUser={setUser} />
                 <main className="flex-1 flex">{children}</main>
                 <Footer />
             </div>

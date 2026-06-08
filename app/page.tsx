@@ -12,7 +12,7 @@ const Home = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar user={user} />
+      <Navbar user={user} setUser={setUser} />
       <div className="flex-1 flex">
         <Hero />
       </div>

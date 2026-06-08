@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 
 export async function POST() {
 
@@ -11,11 +12,11 @@ export async function POST() {
             path: "/",
         });
 
-        return Response.json({ ok: true });
+        return NextResponse.json({ ok: true });
 
     } catch {
 
-        return Response.json(
+        return NextResponse.json(
             { ok: false },
             { status: 500 }
         );
