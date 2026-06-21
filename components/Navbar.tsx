@@ -62,7 +62,7 @@ const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, d
     };
 
     return (
-        <nav className="flex justify-between items-center p-4 border-b">
+        <nav className="flex justify-between items-center p-4 border-b h-22">
             <div className="flex gap-2">
                 <LuPlaneTakeoff className='text-2xl' />
                 <Link
@@ -93,13 +93,13 @@ const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, d
                         <div className="relative inline-block">
                             <button
                                 onClick={() => setIsOpen(!isOpen)}
-                                className="px-3 py-1 rounded border hover:text-gray-600 transition"
+                                className="px-3 py-1 bg-gray-200 rounded border hover:text-gray-600 transition"
                             >
                                 Hoşgeldin, {user.name}
                             </button>
                             {isOpen && (
                                 <>
-                                    <div className="absolute top-full mt-1 min-w-full bg-black border rounded shadow-lg p-2 flex flex-col z-50">
+                                    <div className="absolute top-full mt-1 min-w-full bg-gray-200 border rounded shadow-lg p-2 flex flex-col z-50">
 
                                         <button
                                             onClick={handleLogout}

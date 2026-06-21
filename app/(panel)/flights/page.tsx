@@ -1,11 +1,172 @@
+"use client"
 
-const flights = () => {
+import { useEffect, useState } from "react"
+import FlightCard from "@/components/FlightCard"
+
+export default function FlightsPage() {
+
+  // uçuş listesi state
+  const [flights, setFlights] = useState<any[]>([])
+
+  const [currentPage, setCurrentPage] = useState(1)
+  const flightsPerPage = 6
+
+  // filtre state'i
+  const [filters, setFilters] = useState({
+    from: "",
+    to: "",
+    airline: "",
+    date: "",
+    minPrice: "",
+    maxPrice: "",
+  })
+
+
+  // API'den uçuşları çekme fonksiyonu
+  const fetchFlights = async () => {
+
+    const params = new URLSearchParams()    // URL query string oluşturmak için. 
+
+    // dolu olan filtreleri URL'e ekliyoruz
+    Object.entries(filters).forEach(([key, value]) => {      // /api/flights?from=IST&to=JFK&minPrice=1000
+      if (value) params.append(key, value)
+    })
+
+    // API request
+    const res = await fetch(`/api/flights?${params.toString()}`)
+    const data = await res.json()
+
+    // state'e yaz
+    setFlights(data)
+    setCurrentPage(1)
+  }
+
+  // sayfa açılınca ilk veri çekimi
+  useEffect(() => {
+    fetchFlights()
+  }, [])
+
+  const indexOfLastFlight = currentPage * flightsPerPage   // Son uçuş index
+  const indexOfFirstFlight = indexOfLastFlight - flightsPerPage  // ilk uçuş index
+
+  const currentFlights = flights.slice(    // O anki sayfa verisi
+    indexOfFirstFlight,
+    indexOfLastFlight
+  )
+
+  const totalPages = Math.ceil(     // Toplam sayfa
+    flights.length / flightsPerPage
+  )
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center">
-      <h1>flights</h1>
+    <div className="p-4 space-y-4 max-w-5xl mx-auto">
+      <div className="flex items-center gap-3">
+
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3 bg-white p-4 border rounded-xl flex-1">
+
+          <input
+            placeholder="From (IST)"
+            className="border p-2 rounded"
+            value={filters.from}
+            onChange={(e) =>
+              setFilters({ ...filters, from: e.target.value })
+            }
+          />
+
+          <input
+            placeholder="To (JFK)"
+            className="border p-2 rounded"
+            value={filters.to}
+            onChange={(e) =>
+              setFilters({ ...filters, to: e.target.value })
+            }
+          />
+
+          <input
+            placeholder="Airline"
+            className="border p-2 rounded"
+            value={filters.airline}
+            onChange={(e) =>
+              setFilters({ ...filters, airline: e.target.value })
+            }
+          />
+
+          <input
+            type="date"
+            className="border p-2 rounded"
+            value={filters.date}
+            onChange={(e) =>
+              setFilters({ ...filters, date: e.target.value })
+            }
+          />
+
+          <input
+            type="number"
+            placeholder="Min ₺"
+            className="border p-2 rounded"
+            value={filters.minPrice}
+            onChange={(e) =>
+              setFilters({ ...filters, minPrice: e.target.value })
+            }
+          />
+
+          <input
+            type="number"
+            placeholder="Max ₺"
+            className="border p-2 rounded"
+            value={filters.maxPrice}
+            onChange={(e) =>
+              setFilters({ ...filters, maxPrice: e.target.value })
+            }
+          />
+        </div>
+
+        <button
+          onClick={fetchFlights}
+          className="bg-sky-600 text-white px-6 py-3 rounded-xl whitespace-nowrap"
+        >
+          Ara
+        </button>
+
+      </div>
+
+      <div className="flex flex-col gap-2">
+        {currentFlights.map((flight) => (
+          <FlightCard key={flight.id} flight={flight} />
+        ))}
+      </div>
+
+      <div className="flex justify-center gap-2 mt-4">
+
+        <button
+          disabled={currentPage === 1}
+          onClick={() => setCurrentPage(currentPage - 1)}
+          className="px-2 border rounded disabled:opacity-50 h-8"
+        >
+          ←
+        </button>
+
+        {[...Array(totalPages)].map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrentPage(index + 1)}              // state değişince (useState()), component yeniden render olur.
+            className={`px-3 h-8 rounded ${currentPage === index + 1    // dinamik değer olduğu için backtick kullanılıyor.
+              ? "bg-sky-600 text-white"                             // `base-class ${condition ? "active-class" : "inactive-class"}`
+              : "border"
+              }`} >
+            {index + 1}
+          </button>
+        ))}
+
+        <button
+          disabled={currentPage === totalPages}
+          onClick={() => setCurrentPage(currentPage + 1)}
+          className="px-2  border rounded disabled:opacity-50 h-8"
+        >
+          →
+        </button>
+      </div>
+
     </div>
   )
 }
-
-export default flights
