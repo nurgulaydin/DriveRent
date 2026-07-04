@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { LuPlaneTakeoff } from "react-icons/lu";
 
 const emptyUser = {
     name: "",
@@ -46,52 +47,60 @@ const RegisterPage = () => {
         }
     };
     return (
-        <div className="flex justify-center items-center h-screen">
-            <form
-                onSubmit={handleRegister}
-                className="flex flex-col gap-4 w-80"
-            >
-                <h1 className="text-2xl font-bold">Kayıt Ol</h1>
-                <input
-                    name="name"
-                    type="text"
-                    placeholder="Ad Soyad"
-                    className="border p-2  text-gray-600 "
-                    value={form.name}
-                    onChange={handleChange}
-                />
+        <div className="flex justify-center items-center min-h-screen bg-gray-220">
+            <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-100">
 
-                <input
-                    name="email"
-                    type="email"
-                    placeholder="Email"
-                    className="border p-2  text-gray-600"
-                    value={form.email}
-                    onChange={handleChange}
-                />
+                <form
+                    onSubmit={handleRegister}
+                    className="flex flex-col gap-4 w-80"
+                >
+                    <div className="flex gap-2">
+                        <LuPlaneTakeoff size={40} />
+                        <h1 className="text-2xl font-bold p-3">Kayıt Ol</h1>
+                    </div>
 
-                <input
-                    name="password"
-                    type="password"
-                    placeholder="Şifre"
-                    className="border p-2  text-gray-600"
-                    value={form.password}
-                    onChange={handleChange}
-                />
+                    <input
+                        name="name"
+                        type="text"
+                        placeholder="Ad Soyad"
+                        className="border p-2  text-gray-600 "
+                        value={form.name}
+                        onChange={handleChange}
+                    />
 
-                <input
-                    name="confirmPassword"
-                    type="password"
-                    placeholder="Şifre Tekrar"
-                    className="border p-2  text-gray-600"
-                    value={form.confirmPassword}
-                    onChange={handleChange}
-                />
+                    <input
+                        name="email"
+                        type="email"
+                        placeholder="Email"
+                        className="border p-2  text-gray-600"
+                        value={form.email}
+                        onChange={handleChange}
+                    />
 
-                <button className="border p-2 hover:text-gray-600">
-                    Kayıt Ol
-                </button>
-            </form>
+                    <input
+                        name="password"
+                        type="password"
+                        placeholder="Şifre"
+                        className="border p-2  text-gray-600"
+                        value={form.password}
+                        onChange={handleChange}
+                    />
+
+                    <input
+                        name="confirmPassword"
+                        type="password"
+                        placeholder="Şifre Tekrar"
+                        className="border p-2  text-gray-600"
+                        value={form.confirmPassword}
+                        onChange={handleChange}
+                    />
+
+                    <button className="border p-2 hover:text-gray-600">
+                        Kayıt Ol
+                    </button>
+                </form>
+
+            </div>
         </div>
     )
 }

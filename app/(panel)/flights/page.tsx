@@ -59,114 +59,157 @@ export default function FlightsPage() {
   )
 
   return (
-    <div className="p-4 space-y-4 max-w-5xl mx-auto">
-      <div className="flex items-center gap-3">
+    <div className="p-4 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <div className="lg:col-span-3 space-y-4">
+        <div className="flex items-center gap-3">
 
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3 bg-white p-4 border rounded-xl flex-1">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3 bg-white p-4 border rounded-xl flex-1">
 
-          <input
-            placeholder="From (IST)"
-            className="border p-2 rounded"
-            value={filters.from}
-            onChange={(e) =>
-              setFilters({ ...filters, from: e.target.value })
-            }
-          />
+            <input
+              placeholder="From (IST)"
+              className="border p-2 rounded"
+              value={filters.from}
+              onChange={(e) =>
+                setFilters({ ...filters, from: e.target.value })
+              }
+            />
 
-          <input
-            placeholder="To (JFK)"
-            className="border p-2 rounded"
-            value={filters.to}
-            onChange={(e) =>
-              setFilters({ ...filters, to: e.target.value })
-            }
-          />
+            <input
+              placeholder="To (JFK)"
+              className="border p-2 rounded"
+              value={filters.to}
+              onChange={(e) =>
+                setFilters({ ...filters, to: e.target.value })
+              }
+            />
 
-          <input
-            placeholder="Airline"
-            className="border p-2 rounded"
-            value={filters.airline}
-            onChange={(e) =>
-              setFilters({ ...filters, airline: e.target.value })
-            }
-          />
+            <input
+              placeholder="Airline"
+              className="border p-2 rounded"
+              value={filters.airline}
+              onChange={(e) =>
+                setFilters({ ...filters, airline: e.target.value })
+              }
+            />
 
-          <input
-            type="date"
-            className="border p-2 rounded"
-            value={filters.date}
-            onChange={(e) =>
-              setFilters({ ...filters, date: e.target.value })
-            }
-          />
+            <input
+              type="date"
+              className="border p-2 rounded"
+              value={filters.date}
+              onChange={(e) =>
+                setFilters({ ...filters, date: e.target.value })
+              }
+            />
 
-          <input
-            type="number"
-            placeholder="Min ₺"
-            className="border p-2 rounded"
-            value={filters.minPrice}
-            onChange={(e) =>
-              setFilters({ ...filters, minPrice: e.target.value })
-            }
-          />
+            <input
+              type="number"
+              placeholder="Min ₺"
+              className="border p-2 rounded"
+              value={filters.minPrice}
+              onChange={(e) =>
+                setFilters({ ...filters, minPrice: e.target.value })
+              }
+            />
 
-          <input
-            type="number"
-            placeholder="Max ₺"
-            className="border p-2 rounded"
-            value={filters.maxPrice}
-            onChange={(e) =>
-              setFilters({ ...filters, maxPrice: e.target.value })
-            }
-          />
+            <input
+              type="number"
+              placeholder="Max ₺"
+              className="border p-2 rounded"
+              value={filters.maxPrice}
+              onChange={(e) =>
+                setFilters({ ...filters, maxPrice: e.target.value })
+              }
+            />
+          </div>
+
+          <button
+            onClick={fetchFlights}
+            className="bg-sky-600 text-white px-6 py-3 rounded-xl whitespace-nowrap hover:bg-sky-800"
+          >
+            Ara
+          </button>
+
         </div>
 
-        <button
-          onClick={fetchFlights}
-          className="bg-sky-600 text-white px-6 py-3 rounded-xl whitespace-nowrap"
-        >
-          Ara
-        </button>
+        <div className="flex flex-col gap-2">
+          {currentFlights.map((flight) => (
+            <FlightCard key={flight.id} flight={flight} />
+          ))}
+        </div>
 
-      </div>
+        <div className="flex justify-center gap-2 mt-4">
 
-      <div className="flex flex-col gap-2">
-        {currentFlights.map((flight) => (
-          <FlightCard key={flight.id} flight={flight} />
-        ))}
-      </div>
-
-      <div className="flex justify-center gap-2 mt-4">
-
-        <button
-          disabled={currentPage === 1}
-          onClick={() => setCurrentPage(currentPage - 1)}
-          className="px-2 border rounded disabled:opacity-50 h-8"
-        >
-          ←
-        </button>
-
-        {[...Array(totalPages)].map((_, index) => (
           <button
-            key={index}
-            onClick={() => setCurrentPage(index + 1)}              // state değişince (useState()), component yeniden render olur.
-            className={`px-3 h-8 rounded ${currentPage === index + 1    // dinamik değer olduğu için backtick kullanılıyor.
-              ? "bg-sky-600 text-white"                             // `base-class ${condition ? "active-class" : "inactive-class"}`
-              : "border"
-              }`} >
-            {index + 1}
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage(currentPage - 1)}
+            className="px-2 border rounded disabled:opacity-50 h-8"
+          >
+            ←
           </button>
-        ))}
 
-        <button
-          disabled={currentPage === totalPages}
-          onClick={() => setCurrentPage(currentPage + 1)}
-          className="px-2  border rounded disabled:opacity-50 h-8"
-        >
-          →
-        </button>
+          {[...Array(totalPages)].map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentPage(index + 1)}              // state değişince (useState()), component yeniden render olur.
+              className={`px-3 h-8 rounded ${currentPage === index + 1    // dinamik değer olduğu için backtick kullanılıyor.
+                ? "bg-sky-600 text-white"                             // backtick:  `base-class ${condition ? "active-class" : "inactive-class"}`
+                : "border"
+                }`} >
+              {index + 1}
+            </button>
+          ))}
+
+          <button
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage(currentPage + 1)}
+            className="px-2  border rounded disabled:opacity-50 h-8"
+          >
+            →
+          </button>
+        </div>
       </div>
+
+      <div className="lg:col-span-1">
+        <div className=" top-4 space-y-4">
+
+          <div className="bg-sky-600 text-white p-5 rounded-xl shadow-lg h-54">
+            <h2 className="text-lg font-bold">🔥 Fırsatları Kaçırma</h2>
+
+            <p className="text-m mt-4 leading-relaxed">
+              En ucuz uçuşlar çok hızlı tükeniyor.
+              Şimdi arama yap ve en iyi fiyatları yakalama şansını kaçırma ✈️
+            </p>
+          </div>
+
+          <img
+            src="/images/travel.jpg"
+            className="rounded-xl w-full h-64 object-cover"
+            alt="travel"
+          />
+
+          <img
+            src="/images/airplaneSky.jpg"
+            className="rounded-xl w-full h-64 object-cover"
+            alt="airplane sky"
+          />
+
+          <img
+            src="/images/airportAirplane.jpg"
+            className="rounded-xl w-full h-64 object-cover"
+            alt="airport airplane"
+          />
+
+        </div>
+      </div>
+
+      {/* grid-cols-1: Izgara yapısının varsayılan olarak tek bir sütundan oluşacağını belirtir.
+          lg:grid-cols-4: Büyük ekranlarda ana ızgara yapısının 4 sütuna ayrılacağını ifade eder.
+          lg:col-span-1: Büyük ekranlarda ilgili alt elementin bu 4 sütunluk alandan yalnızca 
+          1 sütun yer kaplayacağını belirtir.
+          lg:col-span-3: Büyük ekranlarda ilgili alt elementin yan yana 3 sütun genişliğinde 
+          yer kaplayacağını ifade eder. */}
 
     </div>
+
   )
 }

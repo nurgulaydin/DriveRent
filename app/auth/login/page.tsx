@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { LuPlaneTakeoff } from "react-icons/lu";
 
 const emptyUser = {
     email: "",
@@ -45,39 +46,47 @@ const LoginPage = () => {
         }
     };
     return (
-        <div className="flex justify-center items-center h-screen">
-            <form
-                onSubmit={handleSubmit}
-                className="flex flex-col gap-4 w-80"
-            >
-                <h1 className="text-2xl font-bold">Giriş Yap</h1>
-                <input
-                    name="email"
-                    type="email"
-                    placeholder="Email"
-                    className="border p-2  text-gray-600"
-                    value={form.email}
-                    onChange={handleChange}
-                />
-                <input
-                    name="password"
-                    type="password"
-                    placeholder="Şifre"
-                    className="border p-2 text-gray-600"
-                    value={form.password}
-                    onChange={handleChange}
-                />
-                <button className="border p-2 hover:text-gray-600">
-                    Giriş Yap
-                </button>
-                <button
-                    type="button"
-                    onClick={() => router.push("/")}
-                    className="border p-2 hover:text-gray-600"
+        <div className="flex justify-center items-center min-h-screen bg-gray-220">
+            <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-100">
+
+                <form
+                    onSubmit={handleSubmit}
+                    className="flex flex-col gap-4 w-80"
                 >
-                    Şifremi Unuttum
-                </button>
-            </form>
+                    <div className="flex gap-2">
+                        <LuPlaneTakeoff size={40}/>
+                        <h1 className="text-2xl font-bold p-3">Giriş Yap</h1>
+                    </div>
+
+                    <input
+                        name="email"
+                        type="email"
+                        placeholder="Email"
+                        className="border p-2  text-gray-600"
+                        value={form.email}
+                        onChange={handleChange}
+                    />
+                    <input
+                        name="password"
+                        type="password"
+                        placeholder="Şifre"
+                        className="border p-2 text-gray-600"
+                        value={form.password}
+                        onChange={handleChange}
+                    />
+                    <button className="border p-2 hover:text-gray-600">
+                        Giriş Yap
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => router.push("/")}
+                        className="border p-2 hover:text-gray-600"
+                    >
+                        Şifremi Unuttum
+                    </button>
+                </form>
+
+            </div>
         </div>
     )
 }

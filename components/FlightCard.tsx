@@ -76,7 +76,7 @@ const FlightCard = ({ flight }: Props) => {
                         ₺{Number(flight.price).toLocaleString("tr-TR")}
                     </p>
 
-                    <button className="mt-2 bg-sky-600 text-white px-4 py-2 rounded-xl"
+                    <button className="mt-2 bg-sky-600 text-white px-4 py-2 rounded-xl hover:bg-sky-800"
                         onClick={() => router.push(`/flights/${flight.id}`)}>
                         Bilet Al
                     </button>

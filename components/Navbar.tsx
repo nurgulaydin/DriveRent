@@ -62,9 +62,9 @@ const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, d
     };
 
     return (
-        <nav className="flex justify-between items-center p-4 border-b h-22">
+        <nav className="flex justify-between items-center p-4 border-b h-22 shadow-xl">
             <div className="flex gap-2">
-                <LuPlaneTakeoff className='text-2xl' />
+                <LuPlaneTakeoff className="text-2xl" />
                 <Link
                     className="text-xl font-bold"
                     href="/"

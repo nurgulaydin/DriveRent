@@ -4,7 +4,7 @@ import Link from "next/link";
 import { LuPlaneTakeoff } from "react-icons/lu";
 const Footer = () => {
     return (
-        <footer className="border-t p-4 text-center">
+        <footer className="border-t p-4 text-center shadow-[0_-20px_25px_-5px_rgba(0,0,0,0.15)]">
             <div className='flex justify-center items-center gap-2'>
                 <p className='text-gray-600'>
                     © {new Date().getFullYear()}
