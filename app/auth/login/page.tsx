@@ -10,6 +10,7 @@ const emptyUser = {
 
 const LoginPage = () => {
     const [form, setForm] = useState(emptyUser);
+    const [message, setMessage] = useState("");
 
     const router = useRouter();
 
@@ -27,6 +28,7 @@ const LoginPage = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
+        setMessage("");
         const res = await fetch("/api/login", {
             method: "POST",
             body: JSON.stringify(form),
@@ -39,7 +41,8 @@ const LoginPage = () => {
         console.log(data);
 
         if (res.ok) {
-            router.push("/flights");
+            setMessage("Giriş başarılı! Ana sayfaya yönlendiriliyorsunuz...");
+            setTimeout(() => router.push("/flights"), 2000);
         }
         else {
             alert(data.message);
@@ -54,15 +57,15 @@ const LoginPage = () => {
                     className="flex flex-col gap-4 w-80"
                 >
                     <div className="flex gap-2">
-                        <LuPlaneTakeoff size={40}/>
+                        <LuPlaneTakeoff size={40} />
                         <h1 className="text-2xl font-bold p-3">Giriş Yap</h1>
                     </div>
 
                     <input
                         name="email"
                         type="email"
-                        placeholder="Email"
-                        className="border p-2  text-gray-600"
+                        placeholder="E-mail"
+                        className="border p-2 rounded text-gray-600"
                         value={form.email}
                         onChange={handleChange}
                     />
@@ -70,20 +73,22 @@ const LoginPage = () => {
                         name="password"
                         type="password"
                         placeholder="Şifre"
-                        className="border p-2 text-gray-600"
+                        className="border p-2 rounded text-gray-600"
                         value={form.password}
                         onChange={handleChange}
                     />
-                    <button className="border p-2 hover:text-gray-600">
+                    <button className="bg-green-500 rounded text-white font-semibold  p-2 hover:bg-green-600">
                         Giriş Yap
                     </button>
                     <button
                         type="button"
-                        onClick={() => router.push("/")}
-                        className="border p-2 hover:text-gray-600"
+                        onClick={() => router.push("/auth/forgot-password")}
+                        className="bg-blue-500 rounded text-white p-2 font-semibold hover:bg-blue-600"
                     >
                         Şifremi Unuttum
                     </button>
+
+                    {message && <p className="text-center text-sm font-medium text-green-600 mt-2">{message}</p>}
                 </form>
 
             </div>

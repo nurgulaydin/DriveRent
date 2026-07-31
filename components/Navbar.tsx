@@ -33,6 +33,7 @@ const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, d
 
         if (res.ok) {
             setUser?.(null);
+            alert("Oturumunuz başarıyla sonlandırıldı...");
             router.replace("/");
         } else {
             alert(data.message);
@@ -46,7 +47,7 @@ const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, d
         );
         if (!confirmed) return;
 
-        const res = await fetch("/api/account/delete", {
+        const res = await fetch("/api/account", {
             method: "DELETE",
             credentials: "include",
         });
@@ -54,7 +55,7 @@ const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, d
 
         if (res.ok) {
             setUser?.(null);
-            alert("Hesabınız başarıyla silindi.");
+            alert("Hesabınız başarıyla silindi...");
             router.replace("/");
         } else {
             alert(data.message);
@@ -67,7 +68,7 @@ const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, d
                 <LuPlaneTakeoff className="text-2xl" />
                 <Link
                     className="text-xl font-bold"
-                    href="/"
+                    href="#"
                 >
                     SKYVO-AI
                 </Link>

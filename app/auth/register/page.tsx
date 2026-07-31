@@ -12,6 +12,7 @@ const emptyUser = {
 
 const RegisterPage = () => {
     const [form, setForm] = useState(emptyUser);
+    const [message, setMessage] = useState("");
 
     const router = useRouter();
 
@@ -29,6 +30,7 @@ const RegisterPage = () => {
     const handleRegister = async (e: React.FormEvent) => {
         e.preventDefault();
 
+        setMessage("");
         const res = await fetch("/api/register", {
             method: "POST",
             body: JSON.stringify(form),
@@ -41,7 +43,8 @@ const RegisterPage = () => {
         console.log(data);
 
         if (res.ok) {
-            router.push("/auth/login");
+            setMessage("Hesabınız başarıyla oluşturuldu. Giriş sayfasına yönlendiriliyorsunuz...");
+            setTimeout(() => router.push("/auth/login"), 2000);
         } else {
             alert(data.message);
         }
@@ -63,7 +66,7 @@ const RegisterPage = () => {
                         name="name"
                         type="text"
                         placeholder="Ad Soyad"
-                        className="border p-2  text-gray-600 "
+                        className="border p-2 rounded text-gray-600 "
                         value={form.name}
                         onChange={handleChange}
                     />
@@ -71,8 +74,8 @@ const RegisterPage = () => {
                     <input
                         name="email"
                         type="email"
-                        placeholder="Email"
-                        className="border p-2  text-gray-600"
+                        placeholder="E-mail"
+                        className="border p-2 rounded text-gray-600"
                         value={form.email}
                         onChange={handleChange}
                     />
@@ -81,7 +84,7 @@ const RegisterPage = () => {
                         name="password"
                         type="password"
                         placeholder="Şifre"
-                        className="border p-2  text-gray-600"
+                        className="border p-2 rounded text-gray-600"
                         value={form.password}
                         onChange={handleChange}
                     />
@@ -90,14 +93,16 @@ const RegisterPage = () => {
                         name="confirmPassword"
                         type="password"
                         placeholder="Şifre Tekrar"
-                        className="border p-2  text-gray-600"
+                        className="border p-2 rounded text-gray-600"
                         value={form.confirmPassword}
                         onChange={handleChange}
                     />
 
-                    <button className="border p-2 hover:text-gray-600">
+                    <button className="bg-green-500 rounded text-white font-semibold  p-2 hover:bg-green-600">
                         Kayıt Ol
                     </button>
+
+                    {message && <p className="text-center text-sm font-medium text-green-600 mt-2">{message}</p>}
                 </form>
 
             </div>

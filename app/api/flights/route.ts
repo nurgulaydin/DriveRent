@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 
-export async function GET(req: Request) {    // req: Request, istek bilgilerini içerir. /api/flights?from=IST&to=ESB
+export async function GET(req: Request) {    // req: Request, get metodunda URL içindeki istek bilgilerini içerir. /api/flights?from=IST&to=ESB
 
     const { searchParams } = new URL(req.url);    // URL içindeki istek parametrelerini okumamızı sağlar.
 
