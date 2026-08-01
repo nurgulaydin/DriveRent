@@ -10,7 +10,7 @@ export async function DELETE() {
 
         if (!token) {
             return NextResponse.json(
-                { ok: false, message: "Yetkisiz erişim" },
+                { ok: false, message: "Hesap Bulunamadı" },
                 { status: 401 }
             );
         }

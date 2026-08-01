@@ -49,7 +49,7 @@ const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, d
 
         const res = await fetch("/api/account", {
             method: "DELETE",
-            credentials: "include",
+            credentials: "include",    // sayesinde tarayıcıdaki aktif oturum çerezi sunucuya gider
         });
         const data = await res.json();
 
@@ -68,7 +68,7 @@ const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, d
                 <LuPlaneTakeoff className="text-2xl" />
                 <Link
                     className="text-xl font-bold"
-                    href="#"
+                    href="/"
                 >
                     SKYVO-AI
                 </Link>
