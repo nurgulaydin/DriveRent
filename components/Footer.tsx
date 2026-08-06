@@ -35,6 +35,13 @@ const Footer = () => {
                     href="#"
                     className="hover:text-gray-600"
                 >
+                    Hakkımızda
+                </Link>
+                <div className="h-5 w-px bg-gray-600" />
+                <Link
+                    href="#"
+                    className="hover:text-gray-600"
+                >
                     İletişim
                 </Link>
             </div>

@@ -13,11 +13,11 @@ type User = {    //Bir kullanıcı objesi mutlaka şu alanlara sahip olacak.
 
 // Navbar props tipi, component’e gelen prop tipidir.
 type NavbarProps = {
-    user?: User | null;         // ?, user gelmeyebilir.
-    setUser?: React.Dispatch<React.SetStateAction<User | null>>;
+    user: User | null;        
+    setUser: React.Dispatch<React.SetStateAction<User | null>>;
 };
 
-const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, default değer null olur.
+const Navbar = ({ user, setUser }: NavbarProps) => { 
 
     // Menü açık mı kapalı mı
     const [isOpen, setIsOpen] = useState(false);
@@ -32,7 +32,8 @@ const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, d
         const data = await res.json();
 
         if (res.ok) {
-            setUser?.(null);
+            setUser(null);
+            window.dispatchEvent(new Event("session-updated"));
             alert("Oturumunuz başarıyla sonlandırıldı...");
             router.replace("/");
         } else {
@@ -54,7 +55,8 @@ const Navbar = ({ user = null, setUser }: NavbarProps) => {  // user gelmezse, d
         const data = await res.json();
 
         if (res.ok) {
-            setUser?.(null);
+            setUser(null);
+            window.dispatchEvent(new Event("session-updated"));
             alert("Hesabınız başarıyla silindi...");
             router.replace("/");
         } else {

@@ -20,7 +20,7 @@ const INACTIVE_TIME = 15 * 60 * 1000;  // 15 dk
 const IdleTimer = ({ user, setUser }: IdleTimerProps) => {
   const router = useRouter();
 
-  const lastActivityRef = useRef(Date.now());                // useRef, sayfa yenilense bile (render) değeri saklar. 
+  const lastActivityRef = useRef(Date.now());                // useRef, sayfa yenilense (render) bile değeri saklar. 
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);   // ReturnType<typeof setInterval>, setInterval fonksiyonunun döndürdüğü tip neyse onu kullan. setInterval referansı, sonradan temizlemek için gerekiyor.
 
   useEffect(() => {                                          // kullanıcı panele girince başlar.
@@ -31,13 +31,19 @@ const IdleTimer = ({ user, setUser }: IdleTimerProps) => {
     const updateActivity = () => { lastActivityRef.current = Date.now(); };     // useRef obje döndürür. Değeri current içinde tutar.
 
     const logout = async () => {
-      await fetch("/api/logout", {
-        method: "POST",
-        credentials: "include",         // Cookie'leri de isteğe dahil eder. cookie'si request ile gider.
-      });
-
-      setUser(null);                    // User state temizle
-      router.replace("/auth/login");    // replace, geri tuşuyla geri dönmeyi engeller.
+      try {
+        await fetch("/api/logout", {
+          method: "POST",
+          credentials: "include",               // Cookie'leri de isteğe dahil eder. cookie'si request ile gider.
+        });
+      } catch (error) {
+        console.error("Çıkış yapılırken hata oluştu:", error);
+      } finally {
+        // API hata verse bile kullanıcının arayüzdeki oturumunu kapatıp yönlendiriyoruz (Güvenlik için)
+        setUser(null);                         // User state temizle
+        window.dispatchEvent(new Event("session-updated"));
+        router.replace("/auth/login");         // replace, geri tuşuyla geri dönmeyi engeller.
+      }
     };
 
     // olay dinleyici
