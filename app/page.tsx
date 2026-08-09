@@ -1,6 +1,5 @@
 "use client";
 import Hero from "../components//Hero";
-import React, { useEffect, useState, useRef } from "react";
 
 
 const Home = () => {

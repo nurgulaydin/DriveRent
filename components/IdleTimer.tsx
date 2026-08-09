@@ -41,7 +41,6 @@ const IdleTimer = ({ user, setUser }: IdleTimerProps) => {
       } finally {
         // API hata verse bile kullanıcının arayüzdeki oturumunu kapatıp yönlendiriyoruz (Güvenlik için)
         setUser(null);                         // User state temizle
-        window.dispatchEvent(new Event("session-updated"));
         router.replace("/auth/login");         // replace, geri tuşuyla geri dönmeyi engeller.
       }
     };
