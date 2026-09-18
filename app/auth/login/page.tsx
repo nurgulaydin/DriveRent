@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LuPlaneTakeoff } from "react-icons/lu";
 import NavbarAuth from "@/components/NavbarAuth";
@@ -14,9 +14,6 @@ const LoginPage = () => {
     const [message, setMessage] = useState("");
 
     const router = useRouter();
-    useEffect(() => {
-        window.dispatchEvent(new Event("session-updated"));
-    }, []);
 
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement>
@@ -49,6 +46,10 @@ const LoginPage = () => {
             // Kullanıcıyı yönlendirmeden hemen önce telsizden "session-updated" anonsunu fırlatıyoruz, bu anons useSession'ı tetikleyecek ve arka planda ismi çektirecek.
             window.dispatchEvent(new Event("session-updated"));
             setTimeout(() => router.push("/flights"), 2000);
+        }
+        else if (res.status === 401 && data.error === "AUTH_EXPIRED") {
+            alert(data.message)
+            setTimeout(() => { router.replace("/auth/login") }, 2000)
         }
         else {
             alert(data.message);

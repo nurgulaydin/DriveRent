@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { useRouter } from "next/navigation"
 import FlightCard from "@/components/FlightCard"
 
 export default function FlightsPage() {
@@ -10,6 +11,8 @@ export default function FlightsPage() {
 
   const [currentPage, setCurrentPage] = useState(1)
   const flightsPerPage = 6
+
+  const router = useRouter()
 
   // filtre state'i
   const [filters, setFilters] = useState({
@@ -35,6 +38,17 @@ export default function FlightsPage() {
     // API request
     const res = await fetch(`/api/flights?${params.toString()}`)
     const data = await res.json()
+
+    if (res.status === 401 && data.error === "AUTH_EXPIRED") {
+      alert(data.message)
+      setTimeout(() => { router.replace("/auth/login") }, 1000)
+      return
+    }
+
+    if (!res.ok) {
+      console.error(data)
+      return
+    }
 
     // state'e yaz
     setFlights(data)
@@ -150,7 +164,7 @@ export default function FlightsPage() {
           {[...Array(totalPages)].map((_, index) => (
             <button
               key={index}
-              onClick={() => setCurrentPage(index + 1)}              // state değişince (useState()), component yeniden render olur.
+              onClick={() => setCurrentPage(index + 1)}              // state değişince (useState()), component yeniden render olur ama api tekrar çağırılmaz.
               className={`px-3 h-8 rounded ${currentPage === index + 1    // dinamik değer olduğu için backtick kullanılıyor.
                 ? "bg-sky-600 text-white"                             // backtick:  `base-class ${condition ? "active-class" : "inactive-class"}`
                 : "border"
@@ -173,11 +187,11 @@ export default function FlightsPage() {
         <div className=" top-4 space-y-4">
 
           <div className="bg-sky-600 text-white p-5 rounded-xl shadow-lg h-54">
-            <h2 className="text-lg font-bold">🔥 Fırsatları Kaçırma</h2>
+            <h2 className="text-lg font-bold">Fırsatları Kaçırma</h2>
 
             <p className="text-m mt-4 leading-relaxed">
               En ucuz uçuşlar çok hızlı tükeniyor.
-              Şimdi arama yap ve en iyi fiyatları yakalama şansını kaçırma ✈️
+              Şimdi arama yap ve en iyi fiyatları yakalama şansını kaçırma
             </p>
           </div>
 

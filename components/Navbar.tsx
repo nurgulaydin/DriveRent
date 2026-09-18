@@ -13,11 +13,11 @@ type User = {    //Bir kullanıcı objesi mutlaka şu alanlara sahip olacak.
 
 // Navbar props tipi, component’e gelen prop tipidir.
 type NavbarProps = {
-    user: User | null;        
+    user: User | null;
     setUser: React.Dispatch<React.SetStateAction<User | null>>;
 };
 
-const Navbar = ({ user, setUser }: NavbarProps) => { 
+const Navbar = ({ user, setUser }: NavbarProps) => {
 
     // Menü açık mı kapalı mı
     const [isOpen, setIsOpen] = useState(false);
@@ -36,7 +36,12 @@ const Navbar = ({ user, setUser }: NavbarProps) => {
             window.dispatchEvent(new Event("session-updated"));
             alert("Oturumunuz başarıyla sonlandırıldı...");
             router.replace("/");
-        } else {
+        }
+        else if (res.status === 401 && data.error === "AUTH_EXPIRED") {
+            alert(data.message)
+            setTimeout(() => { router.replace("/auth/login") }, 2000)
+        }
+        else {
             alert(data.message);
         }
     };
@@ -59,7 +64,12 @@ const Navbar = ({ user, setUser }: NavbarProps) => {
             window.dispatchEvent(new Event("session-updated"));
             alert("Hesabınız başarıyla silindi...");
             router.replace("/");
-        } else {
+        }
+        else if (res.status === 401 && data.error === "AUTH_EXPIRED") {
+            alert(data.message)
+            setTimeout(() => { router.replace("/auth/login") }, 2000)
+        }
+        else {
             alert(data.message);
         }
     };

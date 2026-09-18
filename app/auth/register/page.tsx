@@ -46,7 +46,12 @@ const RegisterPage = () => {
         if (res.ok) {
             setMessage("Hesabınız başarıyla oluşturuldu. Giriş sayfasına yönlendiriliyorsunuz...");
             setTimeout(() => router.push("/auth/login"), 2000);
-        } else {
+        }
+        else if (res.status === 401 && data.error === "AUTH_EXPIRED") {
+            alert(data.message)
+            setTimeout(() => { router.replace("/auth/login") }, 2000)
+        }
+        else {
             alert(data.message);
         }
     };

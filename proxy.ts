@@ -12,6 +12,7 @@ function isTokenExpired(token: string): boolean {
         // Edge Runtime ile %100 uyumlu (Buffer gerektirmeyen) metin çözme işlemi
         const jsonString = atob(base64);
         const jsonPayload = JSON.parse(jsonString);
+
         // Eğer token içinde exp (bitiş süresi) yoksa süresi geçmiş say
         if (!jsonPayload.exp) return true;
 
@@ -33,32 +34,30 @@ export function proxy(request: NextRequest) {
     // Kullanıcı giriş yapmıştı ama süresi bittiği için login sayfasına fırlatıyoruz ve eski tokenı temizliyoruz.
     if (token && isTokenExpired(token)) {
 
-        /*  // Eğer istek bir API rotasına yapılıyorsa (Form kaydetme vb.)
-          if (pathname.startsWith("/api/")) {
-              const response = NextResponse.json(
-                  { error: "AUTH_EXPIRED", message: "Oturum süreniz doldu, lütfen tekrar giriş yapın." },
-                  { status: 401 }
-              );
-              // Tarayıcıdaki süresi biten çerezi siliyoruz
-              response.cookies.delete("token");
-              return response;
-          }
-        */
-       
+        // Eğer istek bir API rotasına yapılıyorsa
+        if (pathname.startsWith("/api/")) {
+            const response = NextResponse.json(
+                { error: "AUTH_EXPIRED", message: "Oturum süreniz doldu. Giriş sayfasına yönlendiriliyorsunuz.." },
+                { status: 401 }
+            );
+            // Tarayıcıdaki süresi biten çerezi siliyoruz
+            response.cookies.delete("token");
+            return response;
+        }
+
         // Eğer istek normal bir sayfa geçişiyse (Düz URL yönlendirmesi)
         const response = NextResponse.redirect(new URL("/auth/login", request.url));
         response.cookies.delete("token");
         return response;
     }
 
-    // 2. ve 3. DURUM: Token yoksa (misafir) veya var ve geçerliyse geçişe izin ver
+    // 2. ve 3. DURUM: Token yoksa (misafir) veya var ve geçerliyse geçişe izin ver.
     return NextResponse.next();
 }
 
-// matcher (Eşleştirici) kodun en başında, her şeyden önce çalışır. Sadece korumak istediğiniz URL kalıplarını buraya yazın. 
+// matcher (Eşleştirici) kodun en başında, her şeyden önce çalışır. Sadece korumak istediğiniz URL kalıplarını buraya yazın. örn:"/biletler/:path*" 
 export const config = {
     matcher: [
-        // Şu anki 'flights' sayfanız ve ileride ekleyeceğiniz tüm yeni panel sayfaları için örn:"/biletler/:path*"
         "/flights/:path*",
         "/api/:path*",        // API rotaları da proxy süzgecine dahil edildi
     ],

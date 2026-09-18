@@ -19,6 +19,17 @@ const ForgotPassPage = () => {
         });
 
         const data = await res.json();
+
+        if (res.status === 401 && data.error === "AUTH_EXPIRED") {
+            alert(data.message)
+            setTimeout(() => { router.replace("/auth/login") }, 1000)
+            return
+        }
+        if (!res.ok) {
+            console.error(data)
+            return
+        }
+
         setMessage(data.message);
     };
 

@@ -44,6 +44,10 @@ const ResetPassForm = () => {
         setMessage("Şifreniz başarıyla güncellendi! Giriş sayfasına yönlendiriliyorsunuz...");
         setTimeout(() => router.push("/auth/login"), 2000);               // 3 saniye sonra kullanıcıyı login ekranına yönlendirir
       }
+      else if (res.status === 401 && data.error === "AUTH_EXPIRED") {
+        alert(data.message)
+        setTimeout(() => { router.replace("/auth/login") }, 2000)
+      }
       else {
         setError(data.message || "Bir hata oluştu.");
       }

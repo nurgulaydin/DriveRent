@@ -32,16 +32,37 @@ const IdleTimer = ({ user, setUser }: IdleTimerProps) => {
 
     const logout = async () => {
       try {
-        await fetch("/api/logout", {
+        const res = await fetch("/api/logout", {
           method: "POST",
           credentials: "include",               // Cookie'leri de isteğe dahil eder. cookie'si request ile gider.
         });
-      } catch (error) {
-        console.error("Çıkış yapılırken hata oluştu:", error);
-      } finally {
+
+        const data = await res.json();
+
+        if (res.status === 401 && data.error === "AUTH_EXPIRED") {
+          alert(data.message)
+          setTimeout(() => {
+            setUser(null);
+            router.replace("/auth/login")
+          }, 2000)
+          return
+        }
+
+        if (!res.ok) {
+          console.error("API Hatası:", data);
+
+        }
+
         // API hata verse bile kullanıcının arayüzdeki oturumunu kapatıp yönlendiriyoruz (Güvenlik için)
         setUser(null);                         // User state temizle
         router.replace("/auth/login");         // replace, geri tuşuyla geri dönmeyi engeller.
+
+      } catch (error) {
+        console.error("Çıkış yapılırken hata oluştu:", error);
+
+        // Güvenlik için: İnternet kopsa veya API çökse bile arayüzü kapatıyoruz
+        setUser(null);
+        router.replace("/auth/login");
       }
     };
 
