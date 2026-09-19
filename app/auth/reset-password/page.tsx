@@ -63,46 +63,43 @@ const ResetPassForm = () => {
 
 
   return (
-    <div className="min-h-screen bg-gray-220">
-      <NavbarAuth />
-      <div className="flex justify-center items-center min-h-[calc(100vh-4rem)]">
-        <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md mx-4">
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full">
-            <div className="flex gap-2 items-center mb-2">
-              <LuPlaneTakeoff size={40} />
-              <h1 className="text-2xl font-bold">Yeni Şifre Belirle</h1>
-            </div>
+    <div className="flex justify-center items-center min-h-[calc(100vh-4rem)]">
+      <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md mx-4">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full">
+          <div className="flex gap-2 items-center mb-2">
+            <LuPlaneTakeoff size={40} />
+            <h1 className="text-2xl font-bold">Yeni Şifre Belirle</h1>
+          </div>
 
-            <input
-              type="password"
-              placeholder="Yeni Şifre"
-              className="border rounded p-2 text-gray-600"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={loading}
-            />
+          <input
+            type="password"
+            placeholder="Yeni Şifre"
+            className="border rounded p-2 text-gray-600"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={loading}
+          />
 
-            <input
-              type="password"
-              placeholder="Yeni Şifre (Tekrar)"
-              className="border rounded p-2 text-gray-600"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              disabled={loading}
-            />
+          <input
+            type="password"
+            placeholder="Yeni Şifre (Tekrar)"
+            className="border rounded p-2 text-gray-600"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            disabled={loading}
+          />
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="bg-red-700 rounded text-white p-2 font-semibold hover:bg-red-800 transition-colors disabled:bg-gray-400"
-            >
-              {loading ? "Güncelleniyor..." : "Şifreyi Güncelle"}
-            </button>
+          <button
+            type="submit"
+            disabled={loading}
+            className="bg-red-700 rounded text-white p-2 font-semibold hover:bg-red-800 transition-colors disabled:bg-gray-400"
+          >
+            {loading ? "Güncelleniyor..." : "Şifreyi Güncelle"}
+          </button>
 
-            {error && <p className="text-center text-sm font-medium text-red-600 mt-2">{error}</p>}
-            {message && <p className="text-center text-sm font-medium text-green-600 mt-2">{message}</p>}
-          </form>
-        </div>
+          {error && <p className="text-center text-sm font-medium text-red-600 mt-2">{error}</p>}
+          {message && <p className="text-center text-sm font-medium text-green-600 mt-2">{message}</p>}
+        </form>
       </div>
     </div>
   )
@@ -111,7 +108,8 @@ const ResetPassForm = () => {
 // Next.js App Router mimarisinde, sayfa içinde useSearchParams() kullanılıyorsa bileşenin mutlaka bir <Suspense> bloğu ile sarmalanması gerekir. 
 // Aksi takdirde Next.js derleme (build) aşamasında veya çalışma anında hata fırlatır.
 
-// <Suspense>, URL'deki token değeri tarayıcı tarafından tamamen okunup çözülene kadar formun hata vermesini engeller ve ekranda geçici olarak belirlediğiniz bir yükleniyor yazısı (fallback) gösterir. Token hazır olduğunda ise formu ekrana getirir.
+// <Suspense>, URL'deki token değeri tarayıcı tarafından tamamen okunup çözülene kadar formun hata vermesini engeller ve ekranda geçici 
+// olarak belirlediğiniz bir yükleniyor yazısı (fallback) gösterir. Token hazır olduğunda ise formu ekrana getirir.
 
 export default function ResetPassPage() {
   return (
