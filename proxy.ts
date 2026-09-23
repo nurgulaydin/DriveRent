@@ -58,8 +58,7 @@ export function proxy(request: NextRequest) {
 // matcher (Eşleştirici) kodun en başında, her şeyden önce çalışır. Sadece korumak istediğiniz URL kalıplarını buraya yazın. örn:"/biletler/:path*" 
 export const config = {
     matcher: [
-        "/flights/:path*",
-        "/api/:path*",        // API rotaları da proxy süzgecine dahil edildi
+        "/api/:path*",        // API rotaları da proxy süzgecine dahil edildi.
     ],
 };
 
@@ -74,7 +73,7 @@ export const config = {
  * 
  * ÇALIŞMA MANTIĞI: 
  *  1. Kullanıcı bir sayfaya tıklar -> Next.js önce en alttaki "matcher" listesine bakar.
- *  2. Eğer URL listede varsa (Örn: /flights), bu dosyadaki kod tetiklenir.
+ *  2. Eğer URL listede varsa (Örn: /biletler), bu dosyadaki kod tetiklenir.
  *  3. Tarayıcı çerezlerinde (cookie) 1 saatlik tokenın süresi dolmamışsa geçişe izin verilir.
  *  4. Token süresi dolmuşsa, sayfa yüklenmeden kullanıcı anında "/auth/login"e fırlatılır.
  */

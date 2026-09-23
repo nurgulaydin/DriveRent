@@ -1,9 +1,6 @@
 "use client";
 import React, { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { LuPlaneTakeoff } from "react-icons/lu";
-import NavbarAuth from "@/components/NavbarAuth";
-
 
 const ResetPassForm = () => {
 
@@ -67,7 +64,6 @@ const ResetPassForm = () => {
       <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md mx-4">
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full">
           <div className="flex gap-2 items-center mb-2">
-            <LuPlaneTakeoff size={40} />
             <h1 className="text-2xl font-bold">Yeni Şifre Belirle</h1>
           </div>
 

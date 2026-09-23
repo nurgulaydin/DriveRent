@@ -38,7 +38,7 @@ export async function POST(req: Request) {  // req: Request, post metodunda body
         });
 
         await transporter.sendMail({
-            from: `"SKYVO-AI" <${process.env.EMAIL_USER}>`,
+            from: `"DriveRent" <${process.env.EMAIL_USER}>`,
             to: user.email,
             subject: "Şifre Sıfırlama Talebi",
             html: `<p>Şifrenizi sıfırlamak için lütfen aşağıdaki linke tıklayın. Bu link 15 dakika geçerlidir.</p>

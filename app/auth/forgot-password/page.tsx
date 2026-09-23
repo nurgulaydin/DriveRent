@@ -1,8 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { LuPlaneTakeoff } from "react-icons/lu";
-import NavbarAuth from "@/components/NavbarAuth";
 
 const ForgotPassPage = () => {
 
@@ -38,7 +36,6 @@ const ForgotPassPage = () => {
             <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">             {/* Kullanıcı bu formu göndermek istediğinde onSubmit sayesinde handleSubmit isimli fonksiyon çalışır. Butonu kullanır veya enter yaparsa */}
                     <div className="flex gap-2">
-                        <LuPlaneTakeoff size={40} />
                         <h1 className="text-2xl font-bold p-1">Şifremi Unuttum</h1>
                     </div>
 

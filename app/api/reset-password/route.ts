@@ -45,7 +45,7 @@ export async function POST(req: Request) {
         // Yeni gelen şifreyi veritabanına güvenli kaydetmek için hashle
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Prisma vasıtasıyla SQL Server (SKYVO) veritabanındaki kullanıcının şifresini güncelle
+        // Prisma vasıtasıyla SQL Server veritabanındaki kullanıcının şifresini güncelle
         await prisma.user.update({
             where: { id: decoded.userId },
             data: { password: hashedPassword },

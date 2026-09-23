@@ -1,5 +1,5 @@
 {
-  "name": "skyvo-ai",
+  "name": "DriveRent",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,9 +7,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
-  },
-  "prisma": {
-    "seed": "npx tsx prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

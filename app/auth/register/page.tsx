@@ -1,8 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { LuPlaneTakeoff } from "react-icons/lu";
-import NavbarAuth from "@/components/NavbarAuth";
 
 const emptyUser = {
     name: "",
@@ -63,7 +61,6 @@ const RegisterPage = () => {
                     className="flex flex-col gap-4 w-80"
                 >
                     <div className="flex gap-2">
-                        <LuPlaneTakeoff size={40} />
                         <h1 className="text-2xl font-bold p-3">Kayıt Ol</h1>
                     </div>
 

@@ -1,7 +1,7 @@
 "use client";
 import React from 'react'
 import Link from "next/link";
-import { LuPlaneTakeoff } from "react-icons/lu";
+
 const Footer = () => {
     return (
         <footer className="border-t p-4 text-center shadow-[0_-20px_25px_-5px_rgba(0,0,0,0.15)]">
@@ -9,9 +9,8 @@ const Footer = () => {
                 <p className='text-gray-600'>
                     © {new Date().getFullYear()}
                 </p>
-                <LuPlaneTakeoff className='mb-1' />
                 <p className='text-gray-600'>
-                    Skyvo-AI. Tüm hakları saklıdır
+                    DriveRent. Tüm hakları saklıdır
                 </p>
             </div>
 

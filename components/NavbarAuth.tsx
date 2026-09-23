@@ -1,6 +1,5 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { LuPlaneTakeoff } from "react-icons/lu";
 import Link from "next/link";
 
 const NavbarAuth = () => {
@@ -8,12 +7,11 @@ const NavbarAuth = () => {
     return (
         <nav className="h-22 bg-white shadow-xl flex items-center justify-between p-4 border-b">
             <div className="flex gap-2" >
-                <LuPlaneTakeoff className="text-2xl" />
                 <Link
                     className="text-xl font-bold"
                     href="/"
                 >
-                    SKYVO-AI
+                    DriveRent
                 </Link>
             </div>
             <div className="flex items-center gap-4">
