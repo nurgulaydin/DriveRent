@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { LuPlaneTakeoff } from "react-icons/lu";
 import NavbarAuth from "@/components/NavbarAuth";
@@ -14,6 +14,10 @@ const LoginPage = () => {
     const [message, setMessage] = useState("");
 
     const router = useRouter();
+
+    useEffect(() => {
+        window.dispatchEvent(new Event("session-updated"));
+    }, []);
 
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement>
