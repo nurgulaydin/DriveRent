@@ -14,7 +14,7 @@ export default function PanelLayout({
     return (
         <>
             <IdleTimer user={user} setUser={setUser} />
-            <main className="flex-1 flex">
+            <main className="flex flex-1">
                 {children}
             </main>
         </>

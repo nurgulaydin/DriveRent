@@ -58,8 +58,21 @@ const LoginPage = () => {
         }
     };
     return (
-        <div className="flex justify-center items-center min-h-[calc(100vh-4rem)]">
-            <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-100">
+        <div className="relative flex justify-center items-center min-h-[calc(100vh-8.5rem)] overflow-hidden bg-slate-100">
+
+            {/* Arka plan görseli */}
+            <div
+                className="absolute inset-0 bg-cover bg-center opacity-80"
+                style={{
+                    backgroundImage: "url('/images/hero-car.jpg')",
+                }}
+            />
+
+            {/* Görselin üzerindeki karartma */}
+            <div className="absolute inset-0 bg-slate-950/40" />
+
+            {/* Login kartı */}
+            <div className="relative z-10 w-full max-w-100 rounded-2xl border border-white/70 bg-white/90 p-8 shadow-2xl backdrop-blur-sm">
                 <form
                     onSubmit={handleSubmit}
                     className="flex flex-col gap-4 w-80"

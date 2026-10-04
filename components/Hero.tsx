@@ -1,43 +1,187 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { CarFront, Clock3, CreditCard, CalendarCheck, CalendarDays } from "lucide-react";
 
 const Hero = () => {
     return (
-        <section className="relative flex flex-1 items-center justify-center text-center px-4 min-h-[70vh]">
+        <main className="w-full">
+            
+            {/* ================= HERO ================= */}
+            <section className="relative min-h-160 overflow-visible ">
 
-            <div className="absolute inset-0 z-0">
+                {/* ARKA PLAN GÖRSELİ */}
+                <div
+                    className="absolute inset-0 bg-cover bg-center"
+                    style={{
+                        backgroundImage: "url('/images/hero-car.jpg')",
+                    }}
+                />
+                {/* Görselin üzerindeki karartma */}
+                <div className="absolute inset-0 bg-black/65" />
 
-                <div className="absolute inset-0 bg-black/50" />
-            </div>
+                {/* HERO İÇERİK */}
+                <div className="relative z-10 flex items-center min-h-80 max-w-6xl w-full mx-auto px-6 ">
 
-            <div className="relative z-10 text-white">
-                <div className="flex justify-center items-center gap-3">
-                    <h2 className="text-3xl font-bold mb-4">
-                        Uçuşunu Kolayca Planla
-                    </h2>
+                    <div className="max-w-xl text-left text-white">
+
+                        <h1 className="text-3xl font-bold leading-tight md:text-4xl">
+                            Hayalinizdeki Aracı
+                            <br />
+                            Hemen Kiralayın
+                        </h1>
+
+                        <p className="mt-4 max-w-md text-base text-white/90 md:text-lg">
+                            Güvenli, hızlı ve kolay araç kiralama deneyimi.
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <p className="text-gray-200 mb-6 max-w-md mx-auto">
-                    En uygun uçak biletlerini bul, karşılaştır ve seyahatine hemen başla.
-                </p>
+                {/* ================= TARİH KUTUSU ================= */}
+                <div className="relative z-10 max-w-287 md:mt-20 w-full mx-auto px-4 justify-center">
 
-                <div className="flex gap-4 justify-center">
-                    <Link
-                        href="/rent"
-                        className="hover:bg-white hover:text-black border border-white px-6 py-3 rounded w-72 transition"
-                    >
-                        Hemen Başla
-                    </Link>
+                    <div className="rounded-2xl bg-white p-5 shadow-2xl md:p-7">
+
+                        <div className="grid grid-cols-1 items-end gap-5 md:grid-cols-[1fr_1fr_auto]">
+
+                            {/* ALIŞ TARİHİ */}
+                            <div>
+                                <label
+                                    htmlFor="pickupDate"
+                                    className="mb-2 block text-sm font-semibold text-slate-700"
+                                >
+                                    Alış Tarihi
+                                </label>
+
+                                <div className="relative">
+                                    <input
+                                        id="pickupDate"
+                                        type="date"
+                                        className="h-14 w-full rounded-lg border border-slate-200 bg-white px-4 pr-12 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                    />
+
+                                    <CalendarDays
+                                        size={18}
+                                        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"
+                                    />
+                                </div>
+                            </div>
+
+
+                            {/* TESLİM TARİHİ */}
+                            <div>
+                                <label
+                                    htmlFor="returnDate"
+                                    className="mb-2 block text-sm font-semibold text-slate-700"
+                                >
+                                    Teslim Tarihi
+                                </label>
+
+                                <div className="relative">
+                                    <input
+                                        id="returnDate"
+                                        type="date"
+                                        className="h-14 w-full rounded-lg border border-slate-200 bg-white px-4 pr-12 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                    />
+
+                                    <CalendarDays
+                                        size={18}
+                                        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"
+                                    />
+                                </div>
+                            </div>
+
+
+                            {/* ARAÇLARI GÖR */}
+                            <Link
+                                href="/rent"
+                                className="flex h-14 items-center justify-center gap-2 rounded-lg bg-[#0875b9] px-8 font-semibold text-white transition hover:bg-[#06649f]"
+                            >
+                                Araçları Gör
+                                <span className="text-lg">→</span>
+                            </Link>
+
+                        </div>
+
+                    </div>
+
                 </div>
-            </div>
 
-            {/* relative: Sınırları çizer.
-                absolute: Sınır tanımaz, içeride özgürce uçuşur. En yakınındaki relative 
-                olan ilk kutuyu arar. O kutuyu bulduğu an, kendini o kutunun duvarlarına 
-                sabitler. */}
+            </section>
 
-        </section>
+            {/* ================= ÖZELLİKLER ================= */}
+            <section className="bg-white pt-8 pb-8">
+                <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-slate-100 lg:px-6 md:grid-cols-4 md:divide-x md:divide-y-0">
+
+                    <div className="flex items-center gap-5 px-5 py-6 md:justify-center">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#0875b9]">
+                            <CarFront size={18} />
+                        </div>
+
+                        <div>
+                            <h3 className="font-semibold text-slate-800">
+                                Geniş Araç Filosu
+                            </h3>
+
+                            <p className="mt-1 text-xs text-slate-500">
+                                Her ihtiyaca uygun araçlar
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="flex items-center gap-5 px-5 py-6 md:justify-center">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#0875b9]">
+                            <Clock3 size={18} />
+                        </div>
+
+                        <div>
+                            <h3 className="font-semibold text-slate-800">
+                                7/24 Destek
+                            </h3>
+
+                            <p className="mt-1 text-xs text-slate-500">
+                                Her zaman yanınızda
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="flex items-center gap-5 px-5 py-6 md:justify-center">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#0875b9]">
+                            <CreditCard size={18} />
+                        </div>
+
+                        <div>
+                            <h3 className="font-semibold text-slate-800">
+                                Güvenli Ödeme
+                            </h3>
+
+                            <p className="mt-1 text-xs text-slate-500">
+                                %100 güvenli altyapı
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div className="flex items-center gap-5 px-5 py-6 md:justify-center">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#0875b9]">
+                            <CalendarCheck size={18} />
+                        </div>
+
+                        <div>
+                            <h3 className="font-semibold text-slate-800">
+                                Kolay Rezervasyon
+                            </h3>
+
+                            <p className="mt-1 text-xs text-slate-500">
+                                Hızlı ve pratik
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
     );
 };
 

@@ -14,10 +14,11 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
 
   if (pathname?.startsWith("/auth")) {     // Eğer url /auth ile başlıyorsa Navbar ve Footer'ı render etme, NavbarAuth'ı render et.
     return (
-      <div className="min-h-screen bg-gray-220">
+      <>
         <NavbarAuth />
         {children}
-      </div>
+        <Footer />
+      </>
     );
   }
 

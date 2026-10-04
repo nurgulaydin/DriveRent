@@ -1,41 +1,55 @@
 "use client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { CarFront } from "lucide-react";
 
 const NavbarAuth = () => {
-    const router = useRouter();
     return (
-        <nav className="h-22 bg-white shadow-xl flex items-center justify-between p-4 border-b">
-            <div className="flex gap-2" >
-                <Link
-                    className="text-xl font-bold"
-                    href="/"
-                >
-                    DriveRent
-                </Link>
+        <nav className=" bg-[#081A2B] text-white h-20">
+
+            <div className="max-w-6xl mx-auto h-full flex items-center">
+                {/* Logo */}
+                <div className="flex items-center shrink-0 ml-2">
+                    <Link
+                        href="/"
+                        className="flex items-center gap-2 text-xl font-bold"
+                    >
+                        <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center">
+                            <CarFront size={20} />
+                        </div>
+
+                        <span>DriveRent</span>
+                    </Link>
+                </div>
+
+                {/* Menü */}
+                <div className="flex items-center gap-5 ml-auto ">
+
+                    <Link
+                        href="/"
+                        className="px-4 py-2 text-sm font-medium text-white/80 hover:text-white transition"
+                    >
+                        Ana Sayfa
+                    </Link>
+
+                    <Link
+                        href="#"
+                        className="px-4 py-2 text-sm font-medium text-white/80 hover:text-white transition"
+                    >
+                        Hakkımızda
+                    </Link>
+
+                    <Link
+                        href="#"
+                        className="px-4 py-2 text-sm font-medium text-white/80 hover:text-white transition"
+                    >
+                        İletişim
+                    </Link>
+
+                </div>
+
             </div>
-            <div className="flex items-center gap-4">
-                <Link
-                    href="/"
-                    className="hover:text-gray-600 px-4 py-2 "
-                >
-                    Ana Sayfa
-                </Link>
-                <div className="h-10 w-px bg-gray-600" />
-                <Link
-                    href="#"
-                    className="hover:text-gray-600 px-4 py-2 "
-                >
-                    Hakkımızda
-                </Link>
-                <div className="h-10 w-px bg-gray-600" />
-                <Link
-                    href="#"
-                    className="hover:text-gray-600 px-4 py-2 "
-                >
-                    İletişim
-                </Link>
-            </div>
+
         </nav>
     )
 }
