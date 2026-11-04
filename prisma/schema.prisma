@@ -13,44 +13,108 @@ model User {
   email     String   @unique
   password  String
   createdAt DateTime @default(now())
+
+  reservations Reservation[]
 }
 
 model Vehicle {
-  id                Int      @id @default(autoincrement())
-  brand             String
-  model             String
-  year              Int
-  category          String
-  transmission      String
-  fuelType          String
-  seats             Int
-  doors             Int
-  luggage           Int
-  dailyPrice        Decimal  @db.Decimal(10, 2)
-  image             String
-  description       String?
-  reservationCount  Int      @default(0)
-  isAvailable       Boolean  @default(true)
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  id               Int      @id @default(autoincrement())
+  brandId          Int
+  modelId          Int
+  categoryId       Int
+  transmissionId   Int
+  fuelTypeId       Int
+  year             Int
+  seats            Int
+  doors            Int
+  luggage          Int
+  dailyPrice       Decimal  @db.Decimal(10, 2)
+  image            String
+  description      String?
+  reservationCount Int      @default(0)
+  isAvailable      Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
-  reservations      Reservation[]                 // Bu aracın birden fazla Reservation kaydı olabilir.
+  brand        Brand        @relation(fields: [brandId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  model        VehicleModel @relation(fields: [modelId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  category     Category     @relation(fields: [categoryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  transmission Transmission @relation(fields: [transmissionId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  fuelType     FuelType     @relation(fields: [fuelTypeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  reservations Reservation[] // Bu aracın birden fazla Reservation kaydı olabilir.
+
+  @@index([brandId])
+  @@index([modelId])
+  @@index([categoryId])
+  @@index([transmissionId])
+  @@index([fuelTypeId])
+  @@index([isAvailable])
 }
 
 model Reservation {
-  id          Int      @id @default(autoincrement())
-  vehicleId   Int
-  startDate   DateTime
-  endDate     DateTime
-  status      String   @default("PENDING")
-  createdAt   DateTime @default(now())
-  vehicle     Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)  // vehicle Vehicle -> Bu rezervasyon bir Vehicle kaydına bağlıdır.
-  @@index([vehicleId])                                                                      // vehicleId üzerinden aramaları hızlandır, performans odaklı.
+  id            Int      @id @default(autoincrement())
+  userId        Int?
+  vehicleId     Int
+  customerName  String
+  customerEmail String
+  startDate     DateTime
+  endDate       DateTime
+  status        String   @default("PENDING")
+  createdAt     DateTime @default(now())
+
+  user    User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: NoAction, onUpdate: NoAction) // vehicle Vehicle -> Bu rezervasyon bir Vehicle kaydına bağlıdır.
+
+  @@index([userId])
+  @@index([vehicleId])
+  @@index([startDate, endDate]) // vehicleId üzerinden aramaları hızlandır, performans odaklı.
 }
 
-/*
-- onDelete: Cascade ->  Bir araç silinirse, o araca bağlı rezervasyonları da otomatik olarak siler.
-- fields: [vehicleId], references: [id] -> Reservation tablosundaki vehicleId, Vehicle tablosundaki id alanına bağlıdır.
-- fields: [vehicleId]  -> ilişki kurmak için kullanılacak alan.
-- references: [id] ->  kullanılacak alanın referansı olan ilgili alan.
-*/
+/**
+ * - onDelete: Cascade ->  Bir araç silinirse, o araca bağlı rezervasyonları da otomatik olarak siler.
+ * - fields: [vehicleId], references: [id] -> Reservation tablosundaki vehicleId, Vehicle tablosundaki id alanına bağlıdır.
+ * - fields: [vehicleId]  -> ilişki kurmak için kullanılacak alan.
+ * - references: [id] ->  kullanılacak alanın referansı olan ilgili alan.
+ */
+
+model Brand {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+
+  models   VehicleModel[]
+  vehicles Vehicle[]
+}
+
+model VehicleModel {
+  id      Int    @id @default(autoincrement())
+  name    String
+  brandId Int
+
+  brand Brand @relation(fields: [brandId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  vehicles Vehicle[]
+
+  @@unique([brandId, name])
+  @@index([brandId])
+}
+
+model Category {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+
+  vehicles Vehicle[]
+}
+
+model Transmission {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+
+  vehicles Vehicle[]
+}
+
+model FuelType {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  vehicles Vehicle[]
+}

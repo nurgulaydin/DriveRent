@@ -71,7 +71,7 @@ const ResetPassForm = () => {
       />
 
       {/* Görselin üzerindeki karartma */}
-      <div className="absolute inset-0 bg-slate-950/40" />
+      <div className="absolute inset-0 bg-black/65" />
 
       <div className="relative z-10 w-full max-w-100 rounded-2xl border border-white/70 bg-white/90 p-8 shadow-2xl backdrop-blur-sm">
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full">

@@ -58,6 +58,7 @@ export function proxy(request: NextRequest) {
 // matcher (Eşleştirici) kodun en başında, her şeyden önce çalışır. Sadece korumak istediğiniz URL kalıplarını buraya yazın. örn:"/biletler/:path*" 
 export const config = {
     matcher: [
+        "/vehicles/:path*",
         "/api/:path*",        // API rotaları da proxy süzgecine dahil edildi.
     ],
 };

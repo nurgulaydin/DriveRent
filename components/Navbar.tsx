@@ -102,7 +102,7 @@ const Navbar = ({ user, setUser }: NavbarProps) => {
                 <div className="flex flex-1 items-center justify-center gap-5 md:gap-15 ">
 
                     <Link
-                        href="#"
+                        href="/vehicles"
                         className="text-sm font-medium text-white/80 hover:text-white transition ml-2"
                     >
                         Araçlar

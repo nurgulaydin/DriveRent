@@ -1,12 +1,50 @@
 "use client";
-import React from "react";
+
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { CarFront, Clock3, CreditCard, CalendarCheck, CalendarDays } from "lucide-react";
+import PopularVehicles from "./PopularVehicles";
 
 const Hero = () => {
+
+    const router = useRouter();
+    const [pickupDate, setPickupDate] = useState("");
+    const [returnDate, setReturnDate] = useState("");
+    const [dateError, setDateError] = useState("");
+
+    const handleSearch = () => {
+        setDateError("");
+
+        // İki tarih de boşsa filtresiz araç listesine git.
+        if (!pickupDate && !returnDate) {
+            router.push("/vehicles");
+            return;
+        }
+
+        // Tarihler birlikte girilmeli.
+        if (!pickupDate || !returnDate) {
+            setDateError("Lütfen alış ve teslim tarihlerini birlikte seçin.");
+            return;
+        }
+
+        // Teslim tarihi alış tarihinden sonra olmalı.
+        if (pickupDate >= returnDate) {
+            setDateError("Teslim tarihi alış tarihinden sonra olmalıdır.");
+            return;
+        }
+
+        const params = new URLSearchParams({
+            startDate: pickupDate,
+            endDate: returnDate,
+        });
+        router.push(`/vehicles?${params.toString()}`);
+    }
+
+
     return (
         <main className="w-full">
-            
+
             {/* ================= HERO ================= */}
             <section className="relative min-h-160 overflow-visible ">
 
@@ -59,6 +97,12 @@ const Hero = () => {
                                     <input
                                         id="pickupDate"
                                         type="date"
+                                        value={pickupDate}
+                                        min={new Date().toLocaleDateString("en-CA")}
+                                        onChange={(e) => {
+                                            setPickupDate(e.target.value);
+                                            setDateError("");
+                                        }}
                                         className="h-14 w-full rounded-lg border border-slate-200 bg-white px-4 pr-12 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                     />
 
@@ -83,6 +127,12 @@ const Hero = () => {
                                     <input
                                         id="returnDate"
                                         type="date"
+                                        value={returnDate}
+                                        min={pickupDate || new Date().toLocaleDateString("en-CA")}
+                                        onChange={(e) => {
+                                            setReturnDate(e.target.value);
+                                            setDateError("");
+                                        }}
                                         className="h-14 w-full rounded-lg border border-slate-200 bg-white px-4 pr-12 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                     />
 
@@ -95,15 +145,22 @@ const Hero = () => {
 
 
                             {/* ARAÇLARI GÖR */}
-                            <Link
-                                href="/rent"
-                                className="flex h-14 items-center justify-center gap-2 rounded-lg bg-[#0875b9] px-8 font-semibold text-white transition hover:bg-[#06649f]"
+                            <button
+                                type="button"
+                                onClick={handleSearch}
+                                className="flex h-14 items-center justify-center gap-2 rounded-lg bg-[#0875b9] px-8 font-semibold text-white transition 
+                                hover:bg-[#06649f]"
                             >
                                 Araçları Gör
-                                <span className="text-lg">→</span>
-                            </Link>
+                            </button>
 
                         </div>
+
+                        {dateError && (
+                            <p role="alert" className="mt-3 text-sm text-red-600">
+                                {dateError}
+                            </p>
+                        )}
 
                     </div>
 
@@ -181,6 +238,9 @@ const Hero = () => {
                     </div>
                 </div>
             </section>
+
+            {/* ================= POPÜLER ARAÇLAR ================= */}
+            <PopularVehicles />
         </main>
     );
 };

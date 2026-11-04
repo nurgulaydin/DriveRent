@@ -41,13 +41,12 @@ const LoginPage = () => {
         });
 
         const data = await res.json();
-        console.log(data);
 
         if (res.ok) {
             setMessage("Giriş başarılı! Ana sayfaya yönlendiriliyorsunuz...");
             // Kullanıcıyı yönlendirmeden hemen önce telsizden "session-updated" anonsunu fırlatıyoruz, bu anons useSession'ı tetikleyecek ve arka planda ismi çektirecek.
             window.dispatchEvent(new Event("session-updated"));
-            setTimeout(() => router.push("/rent"), 2000);
+            setTimeout(() => { router.push("/vehicles") }, 2000);
         }
         else if (res.status === 401 && data.error === "AUTH_EXPIRED") {
             alert(data.message)
@@ -57,6 +56,7 @@ const LoginPage = () => {
             alert(data.message);
         }
     };
+
     return (
         <div className="relative flex justify-center items-center min-h-[calc(100vh-8.5rem)] overflow-hidden bg-slate-100">
 
@@ -69,7 +69,7 @@ const LoginPage = () => {
             />
 
             {/* Görselin üzerindeki karartma */}
-            <div className="absolute inset-0 bg-slate-950/40" />
+            <div className="absolute inset-0 bg-black/65" />
 
             {/* Login kartı */}
             <div className="relative z-10 w-full max-w-100 rounded-2xl border border-white/70 bg-white/90 p-8 shadow-2xl backdrop-blur-sm">
