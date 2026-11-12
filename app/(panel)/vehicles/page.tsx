@@ -57,9 +57,9 @@ const VehiclesPage = () => {
     searchParams.get("endDate") ?? ""
   );
 
-  const [categoryId, setCategoryId] = useState("");
-  const [transmissionId, setTransmissionId] = useState("");
-  const [fuelTypeId, setFuelTypeId] = useState("");
+  const [categoryIds, setCategoryIds] = useState<string[]>([]);
+  const [transmissionIds, setTransmissionIds] = useState<string[]>([]);
+  const [fuelTypeIds, setFuelTypeIds] = useState<string[]>([]);
 
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -110,17 +110,19 @@ const VehiclesPage = () => {
           params.set("startDate", startDate);
           params.set("endDate", endDate);
         }
-        if (categoryId) {
-          params.set("categoryId", categoryId);
-        }
 
-        if (transmissionId) {
-          params.set("transmissionId", transmissionId);
-        }
+        categoryIds.forEach((id) => {
+          params.append("categoryId", id);
+        });
 
-        if (fuelTypeId) {
-          params.set("fuelTypeId", fuelTypeId);
-        }
+        transmissionIds.forEach((id) => {
+          params.append("transmissionId", id);
+        });
+
+        fuelTypeIds.forEach((id) => {
+          params.append("fuelTypeId", id);          // set() aynı isimli parametreyi tekrar yazdığında önceki değerin üzerine yazar; append() yeni bir değer ekler.
+        });
+
 
         if (debouncedMinPrice !== "") {
           params.set("minPrice", debouncedMinPrice);
@@ -185,9 +187,9 @@ const VehiclesPage = () => {
   }, [
     startDate,
     endDate,
-    categoryId,
-    transmissionId,
-    fuelTypeId,
+    categoryIds,
+    transmissionIds,
+    fuelTypeIds,
     debouncedMinPrice,
     debouncedMaxPrice,
     sort,
@@ -312,11 +314,13 @@ const VehiclesPage = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    setCategoryId("");
-                    setTransmissionId("");
-                    setFuelTypeId("");
+                    setCategoryIds([]);
+                    setTransmissionIds([]);
+                    setFuelTypeIds([]);
                     setMinPrice("");
                     setMaxPrice("");
+                    setDebouncedMinPrice("");
+                    setDebouncedMaxPrice("");
                     setSort("price-asc");
                     setCurrentPage(1);
                   }}
@@ -340,10 +344,12 @@ const VehiclesPage = () => {
                     >
                       <input
                         type="checkbox"
-                        checked={transmissionId === String(item.id)}
+                        checked={transmissionIds.includes(String(item.id))}
                         onChange={() => {
-                          setTransmissionId((previous) =>
-                            previous === String(item.id) ? "" : String(item.id)
+                          setTransmissionIds((previous) =>
+                            previous.includes(String(item.id))
+                              ? previous.filter((id) => id !== String(item.id))
+                              : [...previous, String(item.id)]
                           );
                           setCurrentPage(1);
                         }}
@@ -369,10 +375,12 @@ const VehiclesPage = () => {
                     >
                       <input
                         type="checkbox"
-                        checked={fuelTypeId === String(item.id)}
+                        checked={fuelTypeIds.includes(String(item.id))}
                         onChange={() => {
-                          setFuelTypeId((previous) =>
-                            previous === String(item.id) ? "" : String(item.id)
+                          setFuelTypeIds((previous) =>
+                            previous.includes(String(item.id))
+                              ? previous.filter((id) => id !== String(item.id))
+                              : [...previous, String(item.id)]
                           );
                           setCurrentPage(1);
                         }}
@@ -398,10 +406,12 @@ const VehiclesPage = () => {
                     >
                       <input
                         type="checkbox"
-                        checked={categoryId === String(item.id)}
+                        checked={categoryIds.includes(String(item.id))}
                         onChange={() => {
-                          setCategoryId((previous) =>
-                            previous === String(item.id) ? "" : String(item.id)
+                          setCategoryIds((previous) =>
+                            previous.includes(String(item.id))
+                              ? previous.filter((id) => id !== String(item.id))
+                              : [...previous, String(item.id)]
                           );
                           setCurrentPage(1);
                         }}

@@ -8,9 +8,9 @@ export async function GET(request: NextRequest) {
 
         const startDate = params.get("startDate");
         const endDate = params.get("endDate");
-        const categoryId = params.get("categoryId");
-        const transmissionId = params.get("transmissionId");
-        const fuelTypeId = params.get("fuelTypeId");
+        const categoryIds = params.getAll("categoryId");
+        const transmissionIds = params.getAll("transmissionId");
+        const fuelTypeIds = params.getAll("fuelTypeId");
         const minPrice = params.get("minPrice");
         const maxPrice = params.get("maxPrice");
         const sort = params.get("sort") ?? "price-asc";
@@ -54,37 +54,56 @@ export async function GET(request: NextRequest) {
         // Kategori, vites ve yakıt filtreleri.
         const where: Prisma.VehicleWhereInput = { isAvailable: true, };    // WhereInput, prismanın sunduğu filtreleme tipi.
 
-        if (categoryId) {
-            const id = Number(categoryId);
-            if (!Number.isInteger(id) || id <= 0) {
-                return NextResponse.json(
-                    { message: "Geçersiz araç tipi." },
-                    { status: 400 }
-                );
+        // Seçilen ID'leri kontrol eden yardımcı fonksiyon.
+        const parseIds = (values: string[]): number[] | null => {
+            const ids = values.map(Number);                            // map() dizinin her elemanını dolaşır ve Number fonksiyonuyla sayıya dönüştürür.
+
+            if (ids.some((id) => !Number.isInteger(id) || id <= 0)) {  // some() dizideki elemanlardan en az birinin verilen koşulu sağlayıp sağlamadığını kontrol eder.
+                return null;
             }
-            where.categoryId = id;
+
+            return ids;
+        };
+
+        // Kategori filtreleri
+        const categoryIdList = parseIds(categoryIds);
+
+        if (categoryIdList === null) {
+            return NextResponse.json(
+                { message: "Geçersiz araç tipi." },
+                { status: 400 }
+            );
+        }
+        if (categoryIdList.length > 0) {
+            where.categoryId = { in: categoryIdList };
         }
 
-        if (transmissionId) {
-            const id = Number(transmissionId);
-            if (!Number.isInteger(id) || id <= 0) {
-                return NextResponse.json(
-                    { message: "Geçersiz vites türü." },
-                    { status: 400 }
-                );
-            }
-            where.transmissionId = id;
+
+        // Vites filtreleri
+        const transmissionIdList = parseIds(transmissionIds);
+
+        if (transmissionIdList === null) {
+            return NextResponse.json(
+                { message: "Geçersiz vites türü." },
+                { status: 400 }
+            );
+        }
+        if (transmissionIdList.length > 0) {
+            where.transmissionId = { in: transmissionIdList };
         }
 
-        if (fuelTypeId) {
-            const id = Number(fuelTypeId);
-            if (!Number.isInteger(id) || id <= 0) {
-                return NextResponse.json(
-                    { message: "Geçersiz yakıt türü." },
-                    { status: 400 }
-                );
-            }
-            where.fuelTypeId = id;
+
+        // Yakıt filtreleri
+        const fuelTypeIdList = parseIds(fuelTypeIds);
+
+        if (fuelTypeIdList === null) {
+            return NextResponse.json(
+                { message: "Geçersiz yakıt türü." },
+                { status: 400 }
+            );
+        }
+        if (fuelTypeIdList.length > 0) {
+            where.fuelTypeId = { in: fuelTypeIdList };
         }
 
         // Fiyat aralığı.
