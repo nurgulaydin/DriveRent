@@ -183,6 +183,14 @@ export async function GET(request: NextRequest) {
                         category: true,
                         transmission: true,
                         fuelType: true,
+
+                        // Aracın görsellerini getir.
+                        images: {
+                            orderBy: {
+                                id: "asc",
+                            },
+                            take: 1, // Liste kartında ilk görseli kullanacağız.
+                        },
                     },
                     orderBy,
 

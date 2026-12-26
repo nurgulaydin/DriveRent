@@ -29,7 +29,6 @@ model Vehicle {
   doors            Int
   luggage          Int
   dailyPrice       Decimal  @db.Decimal(10, 2)
-  image            String
   description      String?
   reservationCount Int      @default(0)
   isAvailable      Boolean  @default(true)
@@ -43,6 +42,8 @@ model Vehicle {
   fuelType     FuelType     @relation(fields: [fuelTypeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   reservations Reservation[] // Bu aracın birden fazla Reservation kaydı olabilir.
+  images       VehicleImage[]
+  features     VehicleFeatureAssignment[]
 
   @@index([brandId])
   @@index([modelId])
@@ -117,4 +118,33 @@ model FuelType {
   id       Int       @id @default(autoincrement())
   name     String    @unique
   vehicles Vehicle[]
+}
+
+model VehicleImage {
+  id        Int     @id @default(autoincrement())
+  vehicleId Int
+  imageUrl  String
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId])
+}
+
+model VehicleFeature {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+
+  assignments VehicleFeatureAssignment[]
+}
+
+model VehicleFeatureAssignment {
+  id        Int @id @default(autoincrement())
+  vehicleId Int
+  featureId Int
+
+  vehicle Vehicle        @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  feature VehicleFeature @relation(fields: [featureId], references: [id], onDelete: Cascade)
+
+  @@unique([vehicleId, featureId])
+  @@index([featureId])
 }

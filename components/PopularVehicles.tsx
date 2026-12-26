@@ -11,7 +11,9 @@ type Vehicle = {
     doors: number;
     luggage: number;
     dailyPrice: string;
-    image: string;
+    images: {
+        imageUrl: string;
+    }[];
     description: string | null;
     reservationCount: number;
     isAvailable: boolean;
@@ -108,7 +110,11 @@ const PopularVehicles = () => {
                             {/* RESİM */}
                             <div className="h-44 overflow-hidden bg-slate-100">
                                 <img
-                                    src={`/images/cars/${vehicle.image}`}
+                                    src={
+                                        vehicle.images.length > 0
+                                            ? `/images/cars/${vehicle.images[0].imageUrl}`
+                                            : "/images/cars/no-image.jpg"
+                                    }
                                     alt={`${vehicle.brand.name} ${vehicle.model.name}`}
                                     className="h-full w-full object-cover transition duration-300 hover:scale-105"
                                 />
@@ -141,14 +147,6 @@ const PopularVehicles = () => {
                                             / gün
                                         </span>
                                     </div>
-
-                                    <button
-                                        type="button"
-                                        onClick={() => router.push(`/vehicles/${vehicle.id}`)}
-                                        className="rounded-lg bg-[#0875b9] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06649f]"
-                                    >
-                                        İncele
-                                    </button>
                                 </div>
                             </div>
                         </div>

@@ -124,7 +124,7 @@ const vehicles = [
     "doors": 5,
     "luggage": 3,
     "dailyPrice": 1200,
-    "image": "/images/cars/renault-clio.jpg",
+    "imageUrl": "renault-clio.jpg",
     "description": "Şehir içi kullanım için ekonomik ve konforlu.",
     "reservationCount": 48,
     "isAvailable": true
@@ -140,7 +140,7 @@ const vehicles = [
     "doors": 4,
     "luggage": 4,
     "dailyPrice": 1100,
-    "image": "/images/cars/fiat-egea.jpg",
+    "imageUrl": "fiat-egea.jpg",
     "description": "Geniş iç hacmi ve ekonomik yakıt tüketimi.",
     "reservationCount": 43,
     "isAvailable": true
@@ -156,7 +156,7 @@ const vehicles = [
     "doors": 5,
     "luggage": 3,
     "dailyPrice": 1800,
-    "image": "/images/cars/volkswagen-golf.jpg",
+    "imageUrl": "volkswagen-golf.jpg",
     "description": "Konfor ve performansı bir arada sunan hatchback.",
     "reservationCount": 41,
     "isAvailable": true
@@ -172,7 +172,7 @@ const vehicles = [
     "doors": 4,
     "luggage": 4,
     "dailyPrice": 1900,
-    "image": "/images/cars/toyota-corolla.jpg",
+    "imageUrl": "toyota-corolla.jpg",
     "description": "Yakıt tasarrufu ve konforuyla öne çıkan sedan.",
     "reservationCount": 39,
     "isAvailable": true
@@ -188,7 +188,7 @@ const vehicles = [
     "doors": 4,
     "luggage": 4,
     "dailyPrice": 1750,
-    "image": "/images/cars/renault-megane.jpg",
+    "imageUrl": "renault-megane.jpg",
     "description": "Konforlu ve modern sedan deneyimi.",
     "reservationCount": 36,
     "isAvailable": true
@@ -204,7 +204,7 @@ const vehicles = [
     "doors": 5,
     "luggage": 3,
     "dailyPrice": 1850,
-    "image": "/images/cars/peugeot-308.jpg",
+    "imageUrl": "peugeot-308.jpg",
     "description": "Modern tasarım ve gelişmiş sürüş teknolojileri.",
     "reservationCount": 34,
     "isAvailable": true
@@ -220,7 +220,7 @@ const vehicles = [
     "doors": 4,
     "luggage": 4,
     "dailyPrice": 1700,
-    "image": "/images/cars/ford-focus.jpg",
+    "imageUrl": "ford-focus.jpg",
     "description": "Güvenli ve konforlu sürüş deneyimi.",
     "reservationCount": 31,
     "isAvailable": true
@@ -236,7 +236,7 @@ const vehicles = [
     "doors": 5,
     "luggage": 2,
     "dailyPrice": 1250,
-    "image": "/images/cars/hyundai-i20.jpg",
+    "imageUrl": "hyundai-i20.jpg",
     "description": "Kompakt ve şehir kullanımı için ideal.",
     "reservationCount": 29,
     "isAvailable": true
@@ -252,7 +252,7 @@ const vehicles = [
     "doors": 5,
     "luggage": 2,
     "dailyPrice": 1300,
-    "image": "/images/cars/opel-corsa.jpg",
+    "imageUrl": "opel-corsa.jpg",
     "description": "Şehir içinde pratik ve ekonomik kullanım.",
     "reservationCount": 27,
     "isAvailable": true
@@ -268,7 +268,7 @@ const vehicles = [
     "doors": 5,
     "luggage": 3,
     "dailyPrice": 1600,
-    "image": "/images/cars/citroen-c4.jpg",
+    "imageUrl": "citroen-c4.jpg",
     "description": "Konforlu ve modern bir sürüş deneyimi.",
     "reservationCount": 25,
     "isAvailable": true
@@ -284,7 +284,7 @@ const vehicles = [
     "doors": 4,
     "luggage": 4,
     "dailyPrice": 3500,
-    "image": "/images/cars/bmw-320i.jpg",
+    "imageUrl": "bmw-320i.jpg",
     "description": "Premium sürüş deneyimi ve yüksek performans.",
     "reservationCount": 24,
     "isAvailable": true
@@ -300,7 +300,7 @@ const vehicles = [
     "doors": 4,
     "luggage": 4,
     "dailyPrice": 3800,
-    "image": "/images/cars/mercedes-c200.jpg",
+    "imageUrl": "mercedes-c200.jpg",
     "description": "Üst düzey konfor ve premium tasarım.",
     "reservationCount": 22,
     "isAvailable": true
@@ -316,7 +316,7 @@ const vehicles = [
     "doors": 4,
     "luggage": 3,
     "dailyPrice": 3200,
-    "image": "/images/cars/audi-a3.jpg",
+    "imageUrl": "audi-a3.jpg",
     "description": "Şık tasarım ve premium sürüş deneyimi.",
     "reservationCount": 20,
     "isAvailable": true
@@ -332,7 +332,7 @@ const vehicles = [
     "doors": 4,
     "luggage": 5,
     "dailyPrice": 2800,
-    "image": "/images/cars/volkswagen-passat.jpg",
+    "imageUrl": "volkswagen-passat.jpg",
     "description": "Uzun yol ve aile kullanımı için geniş sedan.",
     "reservationCount": 18,
     "isAvailable": true
@@ -348,7 +348,7 @@ const vehicles = [
     "doors": 4,
     "luggage": 5,
     "dailyPrice": 2900,
-    "image": "/images/cars/skoda-superb.jpg",
+    "imageUrl": "skoda-superb.jpg",
     "description": "Geniş iç hacim ve yüksek konfor.",
     "reservationCount": 17,
     "isAvailable": true
@@ -364,7 +364,7 @@ const vehicles = [
     "doors": 5,
     "luggage": 4,
     "dailyPrice": 2500,
-    "image": "/images/cars/nissan-qashqai.jpg",
+    "imageUrl": "nissan-qashqai.jpg",
     "description": "Şehir ve uzun yol için ideal SUV.",
     "reservationCount": 16,
     "isAvailable": true
@@ -380,7 +380,7 @@ const vehicles = [
     "doors": 5,
     "luggage": 4,
     "dailyPrice": 2700,
-    "image": "/images/cars/peugeot-3008.jpg",
+    "imageUrl": "peugeot-3008.jpg",
     "description": "Geniş ve konforlu SUV deneyimi.",
     "reservationCount": 15,
     "isAvailable": true
@@ -396,7 +396,7 @@ const vehicles = [
     "doors": 5,
     "luggage": 4,
     "dailyPrice": 2800,
-    "image": "/images/cars/hyundai-tucson.jpg",
+    "imageUrl": "hyundai-tucson.jpg",
     "description": "Modern tasarım ve güçlü SUV deneyimi.",
     "reservationCount": 13,
     "isAvailable": true
@@ -412,7 +412,7 @@ const vehicles = [
     "doors": 5,
     "luggage": 4,
     "dailyPrice": 2750,
-    "image": "/images/cars/kia-sportage.jpg",
+    "imageUrl": "kia-sportage.jpg",
     "description": "Konforlu ve teknolojik SUV.",
     "reservationCount": 11,
     "isAvailable": true
@@ -428,7 +428,7 @@ const vehicles = [
     "doors": 4,
     "luggage": 6,
     "dailyPrice": 4000,
-    "image": "/images/cars/mercedes-vito.jpg",
+    "imageUrl": "mercedes-vito.jpg",
     "description": "Kalabalık gruplar ve aileler için geniş araç.",
     "reservationCount": 9,
     "isAvailable": true
@@ -530,7 +530,13 @@ async function main() {
         doors: item.doors,
         luggage: item.luggage,
         dailyPrice: item.dailyPrice,
-        image: item.image,
+        images: {
+          create: [
+            {
+              imageUrl: item.imageUrl,
+            },
+          ],
+        },
         description: item.description,
         reservationCount: item.reservationCount,
         isAvailable: item.isAvailable,

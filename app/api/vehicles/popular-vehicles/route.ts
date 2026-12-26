@@ -18,6 +18,14 @@ export async function GET() {
                 category: true,
                 transmission: true,
                 fuelType: true,
+
+                // Araca ait görselleri getir.
+                images: {
+                    orderBy: {
+                        id: "asc",
+                    },
+                    take: 1, // Popüler araç kartında yalnızca ilk görsel yeterli.
+                },
             },
             take: 4,
         });

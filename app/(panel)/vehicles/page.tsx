@@ -32,7 +32,9 @@ type Vehicle = {
     name: string;
   };
 
-  image?: string | null;
+  images: {
+    imageUrl: string;
+  }[];
 };
 
 type VehicleApiResponse = {
@@ -539,7 +541,11 @@ const VehiclesPage = () => {
                   {/* Araç görseli */}
                   < div className="h-44 w-full shrink-0 overflow-hidden rounded-lg bg-slate-100 sm:h-28 sm:w-40" >
                     <img
-                      src={`/images/cars/${vehicle.image}`}
+                      src={
+                        vehicle.images.length > 0
+                          ? `/images/cars/${vehicle.images[0].imageUrl}`
+                          : "/images/cars/no-image.jpg"
+                      }
                       alt={`${vehicle.brand.name} ${vehicle.model.name}`}
                       className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                     />
@@ -587,7 +593,17 @@ const VehiclesPage = () => {
 
                     <button
                       type="button"
-                      onClick={() => router.push(`/vehicles/${vehicle.id}`)}
+                      onClick={() => {
+                        const params = new URLSearchParams();
+
+                        if (startDate && endDate) {
+                          params.set("startDate", startDate);
+                          params.set("endDate", endDate);
+                        }
+                        const query = params.toString();
+
+                        router.push(`/vehicles/${vehicle.id}${query ? `?${query}` : ""}`)
+                      }}
                       className="rounded-lg bg-[#0875b9] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#06649f]"
                     >
                       İncele
